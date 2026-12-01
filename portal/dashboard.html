@@ -219,7 +219,7 @@
       <div class="nokkel hjem-tall">
         <dl class="fakta"><dt>Venter på deg</dt><dd id="tall-venter"><b class="fakta__tall">0</b> <span>oppgaver</span></dd></dl>
         <dl class="fakta"><dt>Aktive nå</dt><dd id="tall-aktive"><b class="fakta__tall">0</b> <span>kampanjer</span></dd></dl>
-        <dl class="fakta"><dt>«Søk» per dag</dt><dd id="tall-tempo"><b class="fakta__tall">–</b> <span>ingen aktive kampanjer</span></dd></dl>
+        <dl class="fakta"><dt>Klikk på «Søk» per dag</dt><dd id="tall-tempo"><b class="fakta__tall">–</b> <span>ingen aktive kampanjer</span></dd></dl>
       </div>
 
       <div class="cols" id="hjem-kolonner">
@@ -242,7 +242,7 @@
               <p class="card__hint" id="resultat-hint"></p>
             </div></div>
             <ul class="resultat-liste" id="resultat-liste"></ul>
-            <details class="disclosure"><summary>Hva betyr «Søk»?<span class="icon-lucide icon-lucide--chevron-down icon-lucide--md" aria-hidden="true"></span></summary><div class="disclosure__content"><p>Antall som trykket «Søk» i annonsen og gikk videre til søknadsskjemaet deres. Pris per «Søk» er budsjettet delt på antall «Søk».</p></div></details>
+            <details class="disclosure"><summary>Hva teller som et klikk på «Søk»?<span class="icon-lucide icon-lucide--chevron-down icon-lucide--md" aria-hidden="true"></span></summary><div class="disclosure__content"><p>Vi teller hvert trykk på «Søk»-knappen. Tallet viser ikke innsendte søknader. Pris per klikk er budsjettet delt på antall klikk på «Søk».</p></div></details>
           </section>
         </section>
 
@@ -312,7 +312,7 @@
     : aktive.length === 1 ? 'kampanje · ' + (igjen(forst) ? dager(igjen(forst)) + ' igjen' : 'siste dag i dag')
     : 'kampanjer · neste slutter ' + (igjen(forst) ? 'om ' + dager(igjen(forst)) : 'i dag'));
 
-  // Pace: «Søk» per day on active campaigns, against what is normal for this firm.
+  // Apply button clicks per day on active campaigns, against what is normal for this firm.
   // Normal comes from their own ended campaigns, so no Frantz benchmark is needed yet.
   var tall = function (n) { return n.toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
   var historikk = (FZ_KAMPANJER.alle || FZ_KAMPANJER.synlige)().filter(function (k) { return k.status === 'Avsluttet' && k.bestiller === 'Kari Hansen' && k.sok > 0 && k.lengde > 0; });
@@ -323,7 +323,7 @@
     var tempo = malt.reduce(function (s, k) { return s + k.sok; }, 0) / malt.reduce(function (s, k) { return s + k.dag; }, 0);
     var tregere = vanlig ? malt.filter(function (k) { return k.sok / k.dag < vanlig * 0.8; }).length : 0;
     tempoTekst = tallHtml(tall(tempo), !vanlig ? 'sammenligning kommer etter første avsluttede kampanje'
-      : tregere ? (tregere === 1 ? '1 kampanje går' : tregere + ' kampanjer går') + ' tregere enn vanlig'
+      : tregere ? (tregere === 1 ? '1 kampanje får' : tregere + ' kampanjer får') + ' færre klikk per dag enn vanlig'
       : 'vanlig for dere er ' + tall(vanlig));
   } else if (aktive.length) tempoTekst = tallHtml('–', 'tall kommer de første dagene');
   document.getElementById('tall-tempo').innerHTML = tempoTekst;
@@ -391,8 +391,8 @@
   document.getElementById('resultat-liste').innerHTML = ferdige.map(function (k) {
     return '<li><a class="resultat" href="' + k.side + '">' +
       '<span class="venter__tekst"><span class="row-alert__title">' + esc(k.tittel) + '</span><span class="row-alert__desc">Ferdig ' + FZ_KAMPANJER.dato(k.til) +
-      (k === billigst && ferdige.length > 1 ? ' · <span class="tag tag--raised tag--good">Billigst per «Søk»</span>' : '') + '</span></span>' +
-      '<span class="resultat__tall"><b>' + (k.sok == null ? 'Resultat kommer' : esc(k.sok) + ' «Søk»') + '</b><span>' + (k.sok > 0 ? kr(k.budsjett / k.sok) + ' per «Søk»' : 'Pris per «Søk»: –') + '</span></span></a></li>';
+      (k === billigst && ferdige.length > 1 ? ' · <span class="tag tag--raised tag--good">Lavest pris per klikk</span>' : '') + '</span></span>' +
+      '<span class="resultat__tall"><b>' + (k.sok == null ? 'Resultat kommer' : esc(k.sok) + ' klikk på «Søk»') + '</b><span>' + (k.sok > 0 ? kr(k.budsjett / k.sok) + ' per klikk' : 'Pris per klikk: –') + '</span></span></a></li>';
   }).join('');
   harResultater = ferdige.length > 0;
   visPanel();

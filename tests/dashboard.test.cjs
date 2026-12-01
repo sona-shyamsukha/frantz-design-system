@@ -48,9 +48,9 @@ test('a draft keeps the action section visible even without a campaign under pre
 test('completed campaigns with zero or unavailable clicks remain visible without invalid prices', () => {
   const get = render([campaign('Avsluttet', { sok: 0 }), campaign('Avsluttet')]);
   assert.equal(get('resultat-kort').hidden, false);
-  assert.match(get('resultat-liste').innerHTML, /0 «Søk»/);
+  assert.match(get('resultat-liste').innerHTML, /0 klikk på «Søk»/);
   assert.match(get('resultat-liste').innerHTML, /Resultat kommer/);
-  assert.doesNotMatch(get('resultat-liste').innerHTML, /Infinity|NaN|Billigst/);
+  assert.doesNotMatch(get('resultat-liste').innerHTML, /Infinity|NaN|Lavest pris per klikk/);
 });
 
 test('completed results and outstanding approvals keep both sections visible', () => {
@@ -58,5 +58,5 @@ test('completed results and outstanding approvals keep both sections visible', (
   assert.equal(get('venter-kort').hidden, false);
   assert.equal(get('resultat-kort').hidden, false);
   assert.equal(get('hjem-kolonner').classes.has('cols--uten-resultater'), false);
-  assert.match(get('resultat-liste').innerHTML, /kr 1\u00a0000 per «Søk»/);
+  assert.match(get('resultat-liste').innerHTML, /kr 1\u00a0000 per klikk/);
 });
