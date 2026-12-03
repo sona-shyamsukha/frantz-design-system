@@ -173,7 +173,10 @@
     var status = document.getElementById('ordered-status');
     if (!status) return;
     var approve = document.getElementById('ordered-step-approve');
-    approve.textContent = 'Når annonsene er klare.'; approve.hidden = false;
+    // Say what happens between the order and the approval: Frantz turns the customer's ad into the real ads, then sends links
+    var frantzDesigns = model.material && model.material.modus === 'hjelp';
+    approve.textContent = (frantzDesigns ? 'Frantz lager annonsene for hver kanal.' : 'Frantz bruker annonsen deres til å lage de ferdige annonsene for hver kanal.') + ' Dere får en e-post med lenker til annonsene og godkjenner dem før noe publiseres.';
+    approve.hidden = false;
     document.getElementById('ordered-step-start').textContent = 'Oppstart bekreftes av Frantz';
     var note = document.getElementById('ordered-step-start-note');
     note.textContent = 'Etter at materiell, godkjenning og dato er avklart.'; note.hidden = false;
