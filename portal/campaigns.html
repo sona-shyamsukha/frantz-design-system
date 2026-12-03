@@ -82,6 +82,7 @@
   .pagination-wrap { margin-top: var(--space-24); }
 
   .kladd-varsel { align-items: center; flex-wrap: wrap; margin-top: var(--space-16); }
+  .kladd-lukk { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
   .liste__tall[hidden] { display: none; }
 
   /* Board view (Nicholas, 03.11): the status drives the columns, like stations on a line.
@@ -245,6 +246,7 @@
         <span class="icon-lucide icon-lucide--trash-2 alert__icon" aria-hidden="true"></span>
         <div class="alert__content"><span class="alert__body" id="kladd-slettet-tekst"></span></div>
         <button class="btn btn--secondary btn--sm" type="button" id="kladd-angre">Angre</button>
+        <button class="btn btn--ghost btn--sm kladd-lukk" type="button" id="kladd-lukk" aria-label="Lukk varselet"><span class="icon-lucide icon-lucide--x" aria-hidden="true"></span></button>
       </div>
       <p class="alert alert--error kladd-varsel" id="kladd-angre-feil" role="alert" hidden></p>
 
@@ -538,6 +540,8 @@
 
   var sistSlettet = null;
   try { sistSlettet = JSON.parse(sessionStorage.getItem('fzSlettetKladd') || 'null'); } catch (e) {}
+  // The notice shows once, right after the delete. A refresh or a later visit does not bring it back.
+  try { sessionStorage.removeItem('fzSlettetKladd'); } catch (e) {}
   if (sistSlettet && !FZ_KAMPANJER.finn(sistSlettet.id)) {
     $('kladd-slettet-tekst').textContent = 'Kladden «' + sistSlettet.navn + '» er slettet.';
     $('kladd-slettet').hidden = false;
@@ -545,6 +549,12 @@
   tbody.addEventListener('click', function (e) {
     var rad = e.target.closest('tr[data-href]');
     if (rad) location.href = rad.dataset.href;
+  });
+  $('kladd-lukk').addEventListener('click', function () {
+    $('kladd-slettet').hidden = true;
+    $('kladd-angre-feil').hidden = true;
+    sistSlettet = null;
+    sok.focus();
   });
   $('kladd-angre').addEventListener('click', function () {
     if (!sistSlettet) return;
