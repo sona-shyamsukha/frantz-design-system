@@ -2067,11 +2067,11 @@
     if (tilstand.materiell === 'bygg' && tilstand.annonse.egetBilde) navn.push(tilstand.annonse.filnavn || 'Bilde fra mediebiblioteket');
     return navn.join(', ');
   }
-  // «Lag annonsen» on the summary opens the same ad studio as «Endre»
+  // «Lag eller last opp annonsen» on the summary opens the same ad studio as «Endre»
   function v2LagAnnonseKnapp() {
     var knapp = document.createElement('button');
     knapp.type = 'button'; knapp.className = 'btn btn--secondary btn--sm v2-lag-annonse';
-    knapp.innerHTML = '<span class="icon-lucide icon-lucide--plus" aria-hidden="true"></span>Lag annonsen';
+    knapp.innerHTML = '<span class="icon-lucide icon-lucide--plus" aria-hidden="true"></span>Lag eller last opp annonsen';
     knapp.addEventListener('click', function () { v2Apne('materiell'); });
     return knapp;
   }
