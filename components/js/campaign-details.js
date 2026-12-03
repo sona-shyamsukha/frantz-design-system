@@ -186,7 +186,7 @@
     var missing = !model.material || !model.material.modus || (model.material.modus !== 'hjelp' && !root.FrantzCampaignMaterial.hasVisual(model.material));
     banner.hidden = !missing;
     var actions = document.getElementById('material-missing-actions'); actions.replaceChildren();
-    [['ferdig', 'Last opp annonser'], ['hjelp', 'La Frantz lage annonsene']].forEach(function (choice) {
+    [['bygg', 'Lag annonsen selv'], ['ferdig', 'Last opp annonser'], ['hjelp', 'La Frantz lage annonsene']].forEach(function (choice) {
       var link = element('a', 'btn btn--secondary btn--sm', choice[1]);
       link.href = 'ny-kampanje.html?redigerMateriell=' + encodeURIComponent(model.id) + '&valg=' + choice[0]; actions.appendChild(link);
     });
