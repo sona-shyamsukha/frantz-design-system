@@ -3,6 +3,7 @@
 Updated 03.11.2026.
 
 ## In progress
+- 03.12, branch `atelier/bestilt-uten-hint`: ordered campaign «Annonsene mangler» banner has 3 choices: «Lag annonsen selv», «Last opp annonser», «La Frantz lage annonsene». Each opens the ad studio with that choice picked.
 - 03.12, branch `atelier/bestilt-godkjenning-tekst`: ordered campaign page, step 2 «Dere godkjenner annonsene» now says Frantz uses the customer's ad to make the finished ads for each channel, and sends an email with links to approve them before anything is published (if Frantz designs, it says Frantz makes the ads). The line under «Bestillingen er mottatt» is removed (it repeated step 2).
 - 03.12, branch `atelier/oppsummering-materiell`: Ny kampanje summary (step 4). Empty «Materiell» shows a «Lag eller last opp annonsen» button that opens the same ad studio as «Endre». Empty «Vedlegg» shows the same file drop as step 1 (PDF or Word, max 10 MB); other files get an error message.
 - 03.12, branch `atelier/kladd-slettet-varsel`: Kampanjer, the «Kladden … er slettet» notice now shows once, right after the delete. It has a close button (X), and a refresh does not bring it back. «Angre» still works while the notice is on screen.
