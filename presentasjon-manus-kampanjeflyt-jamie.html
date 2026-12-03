@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frantz — manus basert på Sonas gjennomgang</title>
+  <style>
+    :root { color-scheme: light; --ink: #163c4b; --muted: #54636a; --line: #dce2e4; --paper: #fff; --ground: #f4f5f3; --accent: #f4b34f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--ground); font: 18px/1.65 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; padding: 64px 32px 96px; }
+    header { margin-bottom: 40px; }
+    .eyebrow { font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 12px 0 20px; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -.035em; }
+    h2 { margin: 0 0 20px; font-size: 25px; line-height: 1.3; letter-spacing: -.02em; }
+    p { margin: 0 0 18px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    .meta { color: var(--muted); font-size: 16px; }
+    .intro, .notes { padding: 24px; border-left: 4px solid var(--accent); background: var(--paper); }
+    nav { display: grid; gap: 10px; margin: 32px 0; font-size: 15px; }
+    section { margin: 0 0 24px; padding: 36px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 24px; }
+    .time { display: block; margin-bottom: 10px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .cue { margin-bottom: 24px; padding: 16px 18px; background: #edf2f3; border-radius: 8px; font-size: 15px; line-height: 1.55; }
+    .label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+    .note p:last-child, section > p:last-child, .intro p:last-child, .notes p:last-child { margin-bottom: 0; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 600px) { body { font-size: 17px; } main { padding: 32px 16px 64px; } section { padding: 24px 20px; } }
+    @media print { body { background: white; font-size: 11pt; } main { max-width: none; padding: 0; } nav { display: none; } section { border: 0; border-top: 1px solid #ccc; border-radius: 0; padding: 20px 0; break-inside: avoid; } .cue { background: #f2f2f2; } h1 { font-size: 30pt; } h2 { font-size: 17pt; } }
+
+    .review { margin: 22px 0 0; padding: 18px 20px; background: #fff8eb; border-radius: 8px; font-size: 15px; }
+    .review p:last-child { margin-bottom: 0; }
+    .appendix { margin: 32px 0 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .appendix > summary { cursor: pointer; font-weight: 650; line-height: 1.4; }
+    .appendix h3 { margin: 28px 0 12px; font-size: 20px; line-height: 1.35; }
+    .appendix p { font-size: 16px; }
+    @media print { .review { background: none; border-left: 2px solid #999; } .appendix { break-before: page; border: 0; padding: 0; } }
+  </style>
+</head>
+
+<body><main>
+<header><div class="eyebrow">Revidert manus · 2. november 2026</div><h1>Gjennomgang av kampanjeportalen</h1><p class="meta">Basert på din norske gjennomgang i Jamie · Til Frantz og Whydentify · 22 minutter demo og 3 minutter til spørsmål, med 5 minutter i reserve.</p></header>
+<div class="intro"><p><strong>Dette er teksten du sier.</strong> Formuleringene bygger på din egen gjennomgang. Gjentakelser og transkripsjonsfeil er ryddet bort, og åpne spørsmål er beholdt.</p><p>«Vis» følger skjermen du står på. Bli på den skjermen til avsnittene under «Si» er ferdige. Notatene er støtte til deg og skal ikke leses høyt.</p><p class="meta">Tidene inkluderer klikk og korte stopp og er et forslag, ikke en målt fremføring. Hovedløpet er dashbord → ny kampanje → kampanjesider. Støttefunksjonene ligger nederst som valgfrie oppslag.</p></div>
+<div class="review"><p><strong>Versjon å vise:</strong> De nye modalene for deling og skriftlig godkjenning er lokale endringer. Bruk den lokale forhåndsvisningen når du viser endringene fra denne chatten.</p></div>
+<nav aria-label="Deler i gjennomgangen">
+<a href="#hjem">00–02 · En oversikt over det som skjer</a>
+<a href="#ny-kampanje">02–05 · Samle produktene i én flyt</a>
+<a href="#oversikt">05–08 · Kontrollere og rette forslaget</a>
+<a href="#plan">08–10 · Få planen godkjent ved behov</a>
+<a href="#bestilt">10–12 · Se hva som gjenstår etter bestilling</a>
+<a href="#materiell">12–15 · Levere eller lage annonsene</a>
+<a href="#under-arbeid">15–17 · Se annonsene som er klare til gjennomgang</a>
+<a href="#innsikt">17–20 · Åpne det som er relevant for kampanjens status</a>
+<a href="#interessenter">20–22 · Vise interessenter når det er behov for det</a>
+<a href="#avklaringer">22–25 · Det vi trenger å avklare</a>
+</nav>
+<section id="hjem"><span class="time">00–02 minutter</span><h2>1. En oversikt over det som skjer</h2><div class="cue"><span class="label">Vis</span>Hjem → aktive, bestilte og pågående kampanjer → avsluttede kampanjer → «Venter på dere». Bli på dashbordet mens du forklarer dette.</div><span class="label">Si</span>
+<p>Den første siden vi kommer til når vi logger inn, er dashbordet. Dette er slik det ser ut for en eksisterende kunde.</p>
+<p>Her ser vi en oppsummering av kampanjene som pågår. I eksempelet er én aktiv, én under arbeid og én bestilt. Så kunden får et raskt overblikk over hva som skjer, og hvordan de aktive kampanjene går.</p>
+<p>Vi har også en oppsummering av kampanjer som er avsluttet, med resultatene de ga.</p>
+<p>Og her er det som venter på brukeren. Det er nesten som en oppgaveliste: en annonse som må godkjennes, materiell som må legges til, eller en kladd de kan fortsette med.</p>
+<div class="note"><span class="label">Notat til deg</span>Tall og kampanjer er eksempeldata. Pek på seksjonen som omtales; ikke gå videre til Ny kampanje før forklaringen om dashbordet er ferdig.</div></section>
+<section id="ny-kampanje"><span class="time">02–05 minutter</span><h2>2. Samle produktene i én flyt</h2><div class="cue"><span class="label">Vis</span>Ny kampanje → pek på Hent fra Stillinger, lenkefelt, tekstfelt og vedlegg. Åpne utfyllingsmalen hvis det hjelper. Velg ett eksempel som du bruker videre.</div><span class="label">Si</span>
+<p>Nå skal vi lage en ny kampanje. Det jeg har prøvd å gjøre, er å ta den enkle bestillingen fra Tailored, annonsebyggeren fra Autopublish og de mer avanserte valgene, og samle det i én flyt.</p>
+<p>Spørsmålet var hvordan vi kan ha nok muligheter uten at det blir tungvint å bruke. De eksisterende kundene skal fortsatt kunne jobbe på en måte de kjenner. Samtidig er tanken å bruke AI til å gjøre utfyllingen enklere og redusere arbeidet både for kunden og for Frantz.</p>
+<p>Her kan brukeren bestemme hvordan de vil starte. Hvis kunden har en integrasjon, kan de hente en stilling fra listen og legge til det som mangler om kampanjen.</p>
+<p>Hvis stillingen ikke ligger der, kan de lime inn en annonselenke, legge ved et dokument eller skrive inn informasjonen selv. Vi har også en utfyllingsmal. Der kan de oppgi for eksempel sin egen referanse, budsjett og hvilke kanaler de vil bruke.</p>
+<div class="note"><span class="label">Notat til deg</span>AI er hensikten med forslaget; prototypen demonstrerer forhåndsutfylling med eksempler. Ikke presenter dette som en ferdig AI-integrasjon. Jamie gjengir navnet på det tredje produktet uklart. Manuset bruker derfor «de mer avanserte valgene», uten å gjette produktnavnet. Tilpasning av startfelt for kunder uten integrasjon er en foreslått oppførsel.</div></section>
+<section id="oversikt"><span class="time">05–08 minutter</span><h2>3. Kontrollere og rette forslaget</h2><div class="cue"><span class="label">Vis</span>«Fyll ut skjemaet» → samlet oversikt → Endre stillingen → Endre kampanjen. Bruk eksemplene geografi, lagret pakke og dato. Lukk hvert redigeringsvindu før du omtaler neste del.</div><span class="label">Si</span>
+<p>Når vi går videre, kommer vi til en slags oppsummering. Her er informasjonen fra teksten eller filene plassert i de ulike delene av bestillingen.</p>
+<p>Hvis noe ikke stemmer, kan brukeren gå inn og redigere. Hvis det for eksempel står Agder, men stillingen skal annonseres i hele Norge, kan de endre arbeidsstedet.</p>
+<p>Under kampanjen kan de justere budsjett, kanaler og periode. Har de avtalt en liten pakke med kunden, kan de velge den. Og hvis datoen er feil, kan de rette den før de lagrer.</p>
+<p>Materiellet trenger heller ikke være ferdig for at de skal komme videre. De kan bestille og legge det til etterpå. Men det må være klart før publisering.</p>
+<p>Hvis de vil ha rådgivning, kan de velge det som et tillegg. Og her kan de skrive det Frantz ellers trenger å vite, for eksempel hvem de ønsker å nå, eller hvilken referanse som skal brukes på fakturaen. Fakturamottaker velges fra listen.</p>
+<p>Alt lagres automatisk underveis. Hvis de må stoppe og avklare noe, kan de fortsette med kladden senere.</p>
+<div class="note"><span class="label">Notat til deg</span>Bruk eksempler som faktisk finnes i skjermen du viser. Tillegg med en kostnad må velges uttrykkelig. Budsjett og kanalvalg er obligatorisk før bestilling; materiell kan ettersendes.</div></section>
+<section id="plan"><span class="time">08–10 minutter</span><h2>4. Få planen godkjent ved behov</h2><div class="cue"><span class="label">Vis</span>«Send planen til godkjenning» → modal med mottaker → vis en eksisterende, fiktiv testforespørsel → mottakersiden. Ikke opprett en ekte utsending i møtet.</div><span class="label">Si</span>
+<p>For et byrå kan det hende at alt allerede er godkjent før de kommer inn i Frantz. Men andre kunder må kanskje få en leder til å godkjenne planen før de bestiller.</p>
+<p>Da kan de bruke denne funksjonen. De legger inn hvem som skal se over, og mottakeren får en egen side med budsjett, kanaler og periode.</p>
+<p>Mottakeren kan godkjenne eller skrive hva som må endres. Når de godkjenner, åpnes en bekreftelse der de må skrive «godkjent» og trykke «Send godkjenning».</p>
+<p>Når planen er godkjent, kan bestilleren gå videre og bestille kampanjen. Det er fortsatt et eget steg.</p>
+<p>Dette er en valgfri funksjon. Jeg vil gjerne teste om den er tydelig og faktisk hjelper brukerne. Hvis det ikke er behov for den nå, kan vi vurdere å ta den senere.</p>
+<div class="note"><span class="label">Notat til deg</span>Godkjenningsflyten er fortsatt et forslag som skal testes. Mottakerens svar på planen er ikke en bestilling. Prototypens e-post og deling simuleres i samme nettleser. De nye modalene og den skriftlige bekreftelsen er foreløpig lokale endringer; bruk lokal forhåndsvisning når de demonstreres.</div></section>
+<section id="bestilt"><span class="time">10–12 minutter</span><h2>5. Se hva som gjenstår etter bestilling</h2><div class="cue"><span class="label">Vis</span>Kampanjer → Barnehagelærer Drammen, Bestilt → Kampanje. Vis «Annonsene mangler», videre prosess, sporingskode og «Kampanjen som bestilt».</div><span class="label">Si</span>
+<p>Når kampanjen er bestilt, kommer vi til kampanjesiden. Her ser vi at bestillingen er mottatt, men at annonsene mangler.</p>
+<p>Det er en tydelig oppgave for brukeren. Vi viser også hva som skjer videre, og hva de eventuelt trenger å gjøre, som å legge inn sporingskoden på stillingssiden.</p>
+<p>Sporingskoden ligger tilgjengelig her og kan kopieres. Det finnes også en forklaring som kan sendes til den som drifter nettsiden.</p>
+<p>På kampanjesiden finner vi historikken og opplysningene om det som ble bestilt. Tanken er at kunden skal kunne se både grunnlaget for bestillingen og det som har skjedd etterpå.</p>
+<div class="note"><span class="label">Notat til deg</span>Enkelte eldre demokampanjer mangler originalbestillingen; siden opplyser om det. Nye bestillinger lagrer originalgrunnlaget separat. Ikke lov en bestemt oppstart eller svartid. Frantz bekrefter oppstart.</div></section>
+<section id="materiell"><span class="time">12–15 minutter</span><h2>6. Levere eller lage annonsene</h2><div class="cue"><span class="label">Vis</span>Fra den bestilte kampanjen: Last opp annonser / Endre materiell og filer → vis de tre valgene. Vis forhåndsvisningen. Åpne «Tilpass utforming» bare når «Lag annonsen selv» er valgt.</div><span class="label">Si</span>
+<p>Når materiellet er klart, kan brukeren gå inn og legge det til. Her har vi tre valg.</p>
+<p>Hvis de har en ferdig annonse, kan de laste opp filen og se den i forhåndsvisningen. Hvis de heller vil lage annonsen i portalen, kan de velge bilde og tekst og gjøre tilpasninger i utforming, logo, farger og knapp.</p>
+<p>Det tredje valget er å be Frantz lage annonsene. Da kan de legge ved grunnlaget og skrive hva de ønsker. Designkostnaden kommer i tillegg og må avklares før arbeidet starter.</p>
+<p>Brukeren kan se hvordan annonsen blir og lagre endringene.</p>
+<p>Her trenger vi en avklaring: hvor lenge skal kunden kunne endre materiellet etter bestilling? Skal det være mulig frem til kampanjen er aktiv, eller skal vi låse det tidligere? Det må vi ta en vurdering på.</p>
+<div class="note"><span class="label">Notat til deg</span>Ferdige annonser lastes opp som ferdige filer. Tilpasningene i accordionen gjelder annonsebyggeren. Endret materiell trenger ny gjennomgang. Ikke presenter fristen for redigering som avgjort; dette er et av Sonas åpne spørsmål fra opptaket.</div></section>
+<section id="under-arbeid"><span class="time">15–17 minutter</span><h2>7. Se annonsene som er klare til gjennomgang</h2><div class="cue"><span class="label">Vis</span>Helsefagarbeider Tromsø, Under arbeid → Annonser. Vis annonseutkast, «Godkjenn annonsene» og bekreftelsesmodalen. Avbryt testbekreftelsen. Vis «Send videre til godkjenning» bare hvis gruppen vil se den videre flyten.</div><span class="label">Si</span>
+<p>Her er en kampanje som er under arbeid. I dette eksempelet har kunden bedt Frantz lage annonsene. Når utkastene er klare, kommer brukeren rett til annonsene som skal gjennomgås.</p>
+<p>Et trykk på «Godkjenn annonsene» åpner en bekreftelse. Brukeren må skrive «godkjent» og sende bekreftelsen, så et feiltrykk ikke gir klarsignal.</p>
+<p>Hvis noen andre må se annonsene først, kan de sendes videre til godkjenning. Svaret fra mottakeren gjelder gjennomgangen av materiellet. Den som følger opp kampanjen i portalen, gir deretter Frantz det siste klarsignalet.</p>
+<p>Det er denne delen jeg særlig vil teste, så vi ser om det er tydelig hvem som skal gjøre hva, og om vi legger til en runde som ikke er nødvendig.</p>
+<div class="note"><span class="label">Notat til deg</span>Hold de to handlingene fra hverandre: «Send videre til godkjenning» inviterer en mottaker; «Godkjenn annonsene» gir klarsignal til Frantz. Begge vises i modaler i den lokale versjonen. Ikke send en faktisk godkjenning som del av presentasjonen. Hvem som skal gi siste klarsignal, er fortsatt en avklaring.</div></section>
+<section id="innsikt"><span class="time">17–20 minutter</span><h2>8. Åpne det som er relevant for kampanjens status</h2><div class="cue"><span class="label">Vis</span>Sykepleier Oslo, Aktiv → Innsikt → Kampanjeoversikt og lenkene → forklaringer ved tallene → dag for dag. Åpne så Sykepleier Bodø, Avsluttet, og vis rapportlenken.</div><span class="label">Si</span>
+<p>Jeg har valgt at kampanjene åpner på ulike faner, avhengig av hvor de er i prosessen. En bestilt kampanje åpner på «Kampanje». Når det ligger annonser til gjennomgang, åpner den på «Annonser». Og en aktiv eller avsluttet kampanje åpner på «Innsikt».</p>
+<p>Her har vi samlet lenkene som er relevante for kampanjen. Det var et ønske i intervjuene at det skulle være enkelt å finne dem på ett sted.</p>
+<p>Under innsikt ser vi en oppsummering og kan gå videre til mer detaljer, som kanaler og utvikling dag for dag. Jeg har beholdt mye av det som finnes i dagens løsning, men her trenger vi å avklare hvilke tall som faktisk er viktigst for brukerne.</p>
+<p>Et trykk på «Søk» betyr at kandidaten går videre til søknaden. Hvor mange som faktisk sender en søknad, må kunden se i rekrutteringssystemet.</p>
+<p>Når kampanjen er avsluttet, bruker vi den samme oppbygningen, men tallene gjelder hele perioden. Rapporten kan deles uten innlogging. Kontaktopplysningene til interessenter følger ikke med i den delte rapporten.</p>
+<div class="note"><span class="label">Notat til deg</span>Ikke les opp alle tallene. Vis hva kunden kan forstå og hvor de finner mer. Tall, sammenligninger og rådgivervurderinger er eksempler. Å vise sammenligninger krever et bekreftet grunnlag fra Frantz. Delte rapporter testes i samme nettleser i prototypen.</div></section>
+<section id="interessenter"><span class="time">20–22 minutter</span><h2>9. Vise interessenter når det er behov for det</h2><div class="cue"><span class="label">Vis</span>Interessenter → forklaringen før listen. Vis bare fiktive demoopplysninger. Ikke demonstrer utsending av en interessentliste.</div><span class="label">Si</span>
+<p>Interessenter er en funksjon som finnes i dag. Noen byråer ønsker å unngå å se kontaktopplysningene hvis de ikke skal følge opp personene selv.</p>
+<p>Derfor har jeg lagt inn en bekreftelse før listen vises. Brukeren må ta et aktivt valg om å åpne den. Når listen er åpen, kan de se hvem som ønsker kontakt og markere hvem de har fulgt opp.</p>
+<p>Deling av denne listen må vi se nærmere på. En mulig løsning er en egen side der mottakeren også må bekrefte formålet før de får se opplysningene. Den siden har jeg ikke laget ennå.</p>
+<div class="note"><span class="label">Notat til deg</span>Bekreftelsen i grensesnittet dokumenterer ikke i seg selv at personvernkravene er løst. Tilgang, formål, mottakere og sletting må avklares. Knappen for e-postdeling er skjult i dagens kampanjevisninger. Ikke presenter dette som en ferdig funksjon. Forslaget om en egen mottakerside kommer fra gjennomgangen.</div></section>
+<section id="avklaringer"><span class="time">22–25 minutter</span><h2>10. Det vi trenger å avklare</h2><div class="cue"><span class="label">Vis</span>Gå tilbake til oversikten og la skjermen stå. Velg det spørsmålet som er mest relevant for det gruppen nettopp har sett.</div><span class="label">Si</span>
+<p>Dette er MVP-versjonen slik jeg har tenkt den nå. Jeg har tatt bort en del av det jeg hadde tidligere, for å holde det til noe vi kan komme videre med.</p>
+<p>Det jeg særlig vil ha tilbakemelding på, er godkjenningsflyten. Er det tydelig hva kunden gjør, og når Frantz får klarsignal?</p>
+<p>Vi må også avklare hvor lenge kunden skal kunne endre materiellet etter bestilling, og hvilke tall som skal prioriteres i innsikten.</p>
+<p>Er det noe i selve bestillingen eller på kampanjesidene som fortsatt blir tungvint, eller som dere savner?</p>
+<div class="note"><span class="label">Notat til deg</span>Spørsmålene er åpne vurderinger, ikke vedtatte endringer eller nye leveranseløfter. La gruppen diskutere; ikke bruk denne tiden på å åpne alle støttefunksjonene.</div></section>
+<details class="appendix"><summary>Ved behov: Stillinger, kalkulator, pakker og innstillinger · inntil 3 minutter</summary>
+<p>Bruk bare delen noen spør etter. Disse er tatt med fra opptaket, men ligger utenfor hovedgjennomgangen.</p>
+<h3>Stillinger og sporingskode</h3>
+<p>Her ser vi stillingene som er hentet fra rekrutteringssystemet. Jeg har lagt sporingskoden synlig, så den kan kopieres uten ekstra leting. Hvis en stilling ikke har en kampanje, kan kunden starte en herfra. Og hvis de har begynt på en kladd, kan de fortsette med den.</p>
+<p>Jeg lurer på om vi skal vise bare stillinger som ennå ikke er knyttet til en kampanje. Vi må også avklare om kunder uten integrasjon trenger en egen, kort flyt for å få sporingskoden før de bestiller.</p>
+<h3>Tilbudskalkulator og lagrede pakker</h3>
+<p>Kalkulatoren er for de som vil se hva de kan få innenfor et budsjett, før de bestemmer seg. De velger stilling og sted og kan justere beløpet. Søket kan lagres eller deles som en lenke. Tallene her er eksempler, så beregningsgrunnlaget må bekreftes med Frantz.</p>
+<p>En enklere versjon på nettsiden kunne også vært interessant, men det er et forslag vi må vurdere. Lagrede pakker handler om å gjenbruke budsjett og kanaler som kundene bestiller ofte, så de slipper å fylle ut det samme hver gang.</p>
+<p class="note">Deling av en kalkulasjon er ikke en formell godkjenning. Automatisk bestilling via API og en åpen kalkulator på nettsiden er ikke bekreftet som levert. Fra gjennomgangen: budsjett bør stå før kanaler, og kanalrekkefølgen bør være lik overalt. Dette er et notert innspill, ikke en kodeendring utført i manusarbeidet.</p>
+<h3>Mediebibliotek, firma og profil</h3>
+<p>Mediebiblioteket er ganske likt det vi har i dag. Her kan kunden legge inn filer som brukes når de lager en kampanje. Firmainnstillingene samler brukere, fakturamottakere og merkevaren som gir et utgangspunkt i annonsebyggeren.</p>
+<p>Noe av dette må kanskje settes opp av Frantz på forhånd. «Min profil» gjelder den enkelte brukeren, og varslene viser det som trenger oppfølging.</p>
+</details>
+<aside class="notes"><p><strong>Før møtet:</strong> Test godkjenningsdelen med en fiktiv forespørsel i samme nettleser. Den nye bekreftelsen krever «godkjent» og et eget trykk på «Send godkjenning». Vis at det går an å avbryte; ikke gi et faktisk klarsignal under demoen.</p><p><strong>Hvis dere må korte ned:</strong> Behold ett eksempel på ny bestilling, en bestilt kampanje, annonsene som venter på godkjenning og en aktiv kampanje. Dropp støttefunksjonene og detaljene i rapporten.</p></aside>
+<footer><p>Kilde: Sona Shyamsukha, «Demonstrasjon av kampanjeportalen», Jamie, 2. november 2026, 27 minutters opptak. Hele transkripsjonen er lest. Teksten er redigert for fremføring og er ikke en ordrett gjengivelse. Ny lokal godkjenningsmodal og krav om skriftlig bekreftelse er tatt med fra endringene Sona ba om etter opptaket.</p><p>Åpne spørsmål er bevart som spørsmål. Språket om personvern, interessentdeling og automatisk utfylling er tilpasset det løsningen faktisk viser, uten å love ferdige integrasjoner eller juridiske avklaringer. Tidligere manus er beholdt i egne filer.</p></footer>
+</main></body></html>

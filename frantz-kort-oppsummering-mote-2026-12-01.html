@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frantz — kort oppsummering til møtet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C3F59; --navy-mid:#145980; --navy-light:#187FB3;
+  --amber:#F6A321; --amber-20:#FEF4E5; --amber-dark:#AA6A07;
+  --coral:#EC624D; --coral-20:#FFEEEB; --coral-dark:#BF2B14;
+  --green:#4CB79A; --green-20:#DDF2EC; --green-dark:#2D705E;
+  --violet:#8378B5;
+  --bg:#E8EEF1; --surface:#fff; --surface-alt:#F4F7F9; --border:#E2E8ED;
+  --text:#2E3D47; --text-2:#4A5A65; --muted:#5B6B76; --faint:#8B99A2;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b2533;font-family:Montserrat,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--bg);padding:52px 72px 64px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex}
+.slide.dark{background:linear-gradient(135deg,#0C3F59 0,#145980 60%,#0C3F59 100%);color:#fff}
+.notes{display:none}
+
+/* ---------- type ---------- */
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-dark);margin:0 0 10px}
+.dark .kicker{color:var(--amber)}
+h1{font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0}
+h2{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--navy);margin:0 0 22px;max-width:1040px}
+.dark h2{color:#fff}
+h3{font-size:18px;line-height:1.3;font-weight:700;color:var(--navy);margin:0 0 8px}
+p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.lead{font-size:20px;line-height:1.5;color:var(--text-2);max-width:900px}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{position:relative;padding-left:18px;margin:0 0 7px;font-size:15px;line-height:1.45}
+ul.clean li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+ul.clean.pain li::before{background:var(--coral)}
+ul.clean.works li::before{background:var(--green)}
+ul.clean.want li::before{background:var(--amber)}
+b,strong{font-weight:700}
+
+/* ---------- layout ---------- */
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:var(--surface);border-radius:var(--r);padding:18px 20px;border:1px solid var(--border)}
+.card.tint-coral{background:var(--coral-20);border-color:#F6CFC8}
+.card.tint-green{background:var(--green-20);border-color:#BFE3D8}
+.card.tint-amber{background:var(--amber-20);border-color:#F7DDB0}
+.label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--surface-alt);color:var(--muted)}
+.label.coral{background:var(--coral-20);color:var(--coral-dark)}
+.label.green{background:var(--green-20);color:var(--green-dark)}
+.label.amber{background:var(--amber-20);color:var(--amber-dark)}
+.label.navy{background:var(--navy);color:#fff}
+
+/* ---------- quote ---------- */
+.quote{margin:0;padding:2px 0 2px 16px;border-left:4px solid var(--amber);font-size:17px;line-height:1.45;font-weight:500;color:var(--navy)}
+.quote cite{display:block;margin-top:6px;font-size:12px;font-style:normal;font-weight:600;color:var(--muted)}
+.quote.big{font-size:26px;line-height:1.35;font-weight:600;border-left-width:6px;padding-left:22px}
+.takeaway{margin:auto 0;max-width:900px}
+.takeaway h2{font-size:58px;line-height:1.08;letter-spacing:-.025em;margin-bottom:22px}
+.takeaway .team-feedback{font-size:22px;color:#D3E6F0;max-width:630px}
+.takeaway .more{margin-top:28px}
+.dark .quote{color:#fff}.dark .quote cite{color:#BADFF1}
+
+/* ---------- footer ---------- */
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:11px;color:var(--faint);letter-spacing:.02em}
+.dark .foot{color:#8BBED8}
+.foot .part{font-weight:700;color:var(--muted)}
+.dark .foot .part{color:#BADFF1}
+
+/* ---------- title ---------- */
+.title-wrap{margin:auto 0;max-width:900px}
+.title-wrap h1 span{color:var(--amber)}
+.title-meta{margin-top:28px;font-size:18px;color:#BADFF1;line-height:1.6}
+
+/* ---------- agenda ---------- */
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.agenda .item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:16px 18px}
+.agenda .n{font-size:13px;font-weight:700;color:var(--amber)}
+.agenda .t{font-size:17px;font-weight:700;margin-top:4px}
+.agenda .m{font-size:13px;color:#BADFF1;margin-top:4px}
+
+/* ---------- stats ---------- */
+.stat{background:var(--surface);border-radius:var(--r);padding:20px;border:1px solid var(--border)}
+.stat .num{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.stat .num small{font-size:16px;font-weight:600;color:var(--muted)}
+.dots{display:flex;gap:5px;margin:8px 0 10px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--border)}
+.dots i.on{background:var(--amber)}
+.stat .t{font-size:15px;line-height:1.4;font-weight:600}
+
+/* ---------- roles map ---------- */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.zone{background:var(--surface);border-radius:var(--r);padding:18px;border:1px solid var(--border)}
+.zone h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.role{border-radius:10px;padding:14px 16px;margin-top:10px;border:2px solid var(--navy)}
+.role.filled{background:var(--navy);color:#fff}
+.role.dashed{border-style:dashed;border-color:var(--faint);color:var(--muted)}
+.role .rn{font-weight:700;font-size:16px}
+.role .rs{font-size:12.5px;margin-top:3px;opacity:.85}
+
+/* ---------- persona ---------- */
+.persona{display:grid;grid-template-columns:330px 1fr 1fr;gap:18px;flex:1;min-height:0}
+.persona .id{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px}
+.persona .id .tag{font-size:13px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+.persona .id .nm{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px;line-height:1.15}
+.persona .id p{font-size:14px;line-height:1.5;color:#E2EEF4}
+.persona .id .basis{font-size:12px;color:#BADFF1;margin-top:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.persona .job{font-size:15px;line-height:1.5}
+.persona .job b{color:var(--navy)}
+.stack{display:flex;flex-direction:column;gap:14px;min-height:0}
+
+/* ---------- journey ---------- */
+.jhead{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.jcurve{margin:4px 0 8px;height:84px}
+.jcol{background:var(--surface);border-radius:10px;padding:12px 13px;border:1px solid var(--border);display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4}
+.jcol .ph{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.jcol .what{font-weight:600;color:var(--navy);font-size:13.5px}
+.jcol .gap{color:var(--faint);font-style:italic;font-weight:500}
+.jcol .pn{color:var(--coral-dark)}
+.jcol .wk{color:var(--green-dark)}
+.jcol .pn::before{content:"▼ ";font-size:10px}
+.jcol .wk::before{content:"▲ ";font-size:10px}
+.jcol q{display:block;font-style:italic;color:var(--text-2);quotes:"«" "»"}
+.jcol .src{font-size:11px;color:var(--muted)}
+.emo{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted)}
+.emo i{width:10px;height:10px;border-radius:50%}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* ---------- summary along journey ---------- */
+.sumcol{background:var(--surface);border-radius:10px;border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column}
+.sumcol .h{background:var(--navy);color:#fff;padding:12px 14px;font-weight:700;font-size:14px}
+.sumcol .h small{display:block;font-weight:500;font-size:11px;color:#BADFF1;margin-top:2px}
+.sumcol .b{padding:14px;font-size:13.5px;line-height:1.45;display:flex;flex-direction:column;gap:10px}
+.sumcol .b strong{color:var(--coral-dark)}
+
+/* ---------- screenshots ---------- */
+.shot{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
+.shot img{width:100%;border-radius:8px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(12,63,89,.14);cursor:zoom-in;display:block;background:#fff}
+.shot figcaption{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* ---------- bug cards ---------- */
+.bugs{display:flex;flex-direction:column;gap:14px}
+.bug{background:var(--surface);border-radius:var(--r);padding:16px 18px;border:1px solid var(--border);border-left:6px solid var(--coral)}
+.bug .bh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.bug .no{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--coral);border-radius:6px;padding:2px 7px}
+.bug .bt{font-size:17px;font-weight:700;color:var(--navy);line-height:1.3}
+.bug .quote{font-size:15px;border-left-color:var(--coral)}
+.bug .meta{margin-top:8px}
+
+/* ---------- finding blocks ---------- */
+.find{background:var(--surface);border-radius:var(--r);padding:16px 18px;border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.find .ft{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
+.find .quote{font-size:14.5px}
+.find .cnt{font-size:12px;font-weight:700;color:var(--amber-dark)}
+
+/* ---------- sorting ---------- */
+.sortlist{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-content:start}
+.sitem{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 8px 8px 10px;font-size:13.5px;line-height:1.35;min-height:60px}
+.sitem .id{font-size:11px;font-weight:800;color:var(--muted);line-height:1.3}
+.sitem .id small{display:block;font-weight:700;color:var(--coral-dark)}
+.sitem .tx small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.seg{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface-alt)}
+.seg button{border:0;background:transparent;font-size:11.5px;font-weight:700;color:var(--muted);padding:7px 10px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button:hover{background:#fff}
+.seg button:focus-visible{outline:3px solid var(--navy-light);outline-offset:-3px}
+.seg button[aria-pressed="true"][data-v="ta"]{background:var(--green);color:#fff}
+.seg button[aria-pressed="true"][data-v="senere"]{background:var(--amber);color:var(--navy)}
+.seg button[aria-pressed="true"][data-v="ikke"]{background:var(--faint);color:#fff}
+.sitem.ta{border-color:#9ED6C6;background:#F4FBF8}
+.sitem.ikke .tx{color:var(--faint)}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
+.rcol{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+.rcol .rh{padding:12px 16px;font-weight:800;font-size:15px;border-radius:var(--r) var(--r) 0 0;display:flex;justify-content:space-between}
+.rcol.ta .rh{background:var(--green);color:#fff}
+.rcol.senere .rh{background:var(--amber);color:var(--navy)}
+.rcol.ikke .rh{background:var(--faint);color:#fff}
+.rcol ul{margin:0;padding:10px 16px 12px;list-style:none;overflow:auto;font-size:12.5px;line-height:1.4}
+.rcol li{padding:5px 0;border-bottom:1px solid var(--border)}
+.rcol li b{color:var(--muted);font-size:11px;margin-right:4px}
+.rcol .empty{color:var(--faint);font-style:italic}
+.btn{border:0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ---------- chrome: progress, nav, notes ---------- */
+#progress{position:fixed;left:0;top:0;height:4px;background:var(--amber);transition:width .25s ease;z-index:20}
+#navbar{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;align-items:center;z-index:20;font-size:12px;color:#BADFF1}
+#navbar button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px;font-weight:600}
+#navbar button:hover{background:rgba(255,255,255,.22)}
+#notesPanel{position:fixed;left:0;right:0;bottom:0;max-height:36vh;overflow:auto;background:#fff;color:var(--text);border-top:4px solid var(--amber);padding:14px 22px 46px;font-size:15px;line-height:1.5;z-index:15;display:none;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+#notesPanel.on{display:block}
+#notesPanel h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+#notesPanel ul{margin:0;padding-left:18px}
+#lightbox{position:fixed;inset:0;background:rgba(5,20,28,.88);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out;padding:24px}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#help{position:fixed;left:14px;bottom:12px;font-size:11px;color:#8BBED8;z-index:20}
+#navbar,#help{transition:opacity .3s}
+body.idle #navbar,body.idle #help{opacity:0;pointer-events:none}
+
+/* ---------- print: one slide per page ---------- */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;height:auto}
+  #viewport{position:static;display:block;overflow:visible}
+  #stage{transform:none!important;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #progress,#navbar,#notesPanel,#lightbox,#help,.noprint{display:none!important}
+}
+
+/* ---------- kort oppsummering ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.4;color:var(--text-2);position:relative}
+.step b{font-size:16px;color:var(--navy)}
+.step .sn{width:26px;height:26px;border-radius:50%;background:var(--amber);color:var(--navy);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.step+.step::before{content:"→";position:absolute;left:-13px;top:50%;transform:translate(-50%,-50%);color:var(--faint);font-weight:700}
+.themes{display:flex;flex-direction:column;gap:16px;max-width:1000px}
+.th{display:flex;gap:14px;align-items:flex-start}
+.th .n{flex:none;width:34px;height:34px;border-radius:9px;background:var(--amber);color:var(--navy);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.th b{display:block;font-size:19px;margin-bottom:2px}
+.th span{font-size:15.5px;line-height:1.45;color:#D3E6F0}
+.tcol{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.tcol .h{background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:14px 16px;display:flex;gap:10px;align-items:center}
+.tcol .h span{width:24px;height:24px;border-radius:6px;background:var(--amber);color:var(--navy);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tcol .f{padding:18px 16px;font-size:17px;line-height:1.45;color:var(--text);font-weight:500}
+.tcol .f+.f{border-top:1px solid var(--border)}
+.tcol .f i,.tk li i{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--navy);border-radius:999px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.pcard .top{display:flex;gap:12px;align-items:center}
+.pcard .av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.pcard .top b{display:block;font-size:20px;color:var(--navy);line-height:1.2}
+.pcard .top small{font-size:12px;font-weight:700;color:var(--amber-dark)}
+.pcard p{font-size:16px;line-height:1.5;color:var(--text-2);margin:0}
+.pcard dl{margin:6px 0 0;display:flex;flex-direction:column;gap:12px}
+.pcard dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pcard dd{margin:2px 0 0;font-size:16px;line-height:1.45}
+.common{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:6px}
+.common div{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--amber);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:12px;min-height:260px}
+.common b{font-size:21px;color:var(--navy);line-height:1.25}
+.common span{font-size:16.5px;line-height:1.55;color:var(--text-2)}
+.jcol.hot{border:2px solid var(--coral)}
+.slide[data-part="Kundereise"] .jcol{font-size:15px;gap:10px;padding:14px 15px}
+.slide[data-part="Kundereise"] .jcol .what{font-size:16px}
+.slide[data-part="Kundereise"] .jcol .ph{font-size:12px}
+.legend i{vertical-align:-1px}
+.tk{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.tk .h{padding:11px 16px;font-weight:800;font-size:15px}
+.tk .h.fix{background:var(--coral-20);color:var(--coral-dark)}
+.tk .h.new{background:var(--green-20);color:var(--green-dark)}
+.tk .h.ask{background:var(--amber-20);color:var(--amber-dark)}
+.tk ul{list-style:none;margin:0;padding:6px 16px 10px}
+.tk li{font-size:13.5px;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--border)}
+.tk li:last-child{border-bottom:0}
+.tk li i{margin:0 0 0 4px;background:var(--surface-alt);color:var(--muted)}
+.keep{margin:12px 0 0;font-size:13.5px;color:var(--text-2);background:var(--green-20);border:1px solid #BFE3D8;border-radius:10px;padding:9px 14px}
+.keep b{color:var(--green-dark)}
+.dark ul.clean li{font-size:17px;margin-bottom:10px}
+.dark ul.clean li::before{background:var(--amber);top:9px}
+.dark .agenda .t{font-size:19px}
+.dark .agenda .m{font-size:15px}
+.th b .cnt{font-style:normal;font-size:14px;font-weight:600;color:var(--amber)}
+.jcol.fr{gap:9px;font-size:14.5px;line-height:1.38;padding:14px 13px}
+.jcol.fr .pn,.jcol.fr .wk{position:relative;padding-left:14px}
+.jcol.fr .pn::before,.jcol.fr .wk::before{position:absolute;left:0;top:2px}
+.jcol.fr .wk{margin-top:2px}
+.jcol.fr .ph{font-size:11.5px}
+.jcol.okc{border-top:5px solid var(--green);font-size:17px;line-height:1.45;gap:14px}
+.jcol.okc .ph{font-size:12px}
+.slide[data-part="Kundereise"] .jcol.okc{font-size:16px;line-height:1.45;gap:14px;padding:16px 14px}
+.slide[data-part="Kundereise"] .jcol.okc .ph{font-size:12px}
+.slide[data-part="Kundereise"] .jcol.okc .wk{padding-left:18px}
+.slide[data-part="Kundereise"] .jcol.okc .wk::before{top:5px}
+.lvl{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.lvl.high{background:var(--coral);color:#fff}
+.lvl.mid{background:var(--amber-20);color:var(--amber-dark)}
+.pcard dd{font-size:17px}
+.more{margin:18px 0 0}
+.more a{font-size:15px;font-weight:700;color:var(--amber);text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:1px}
+.more a:hover{color:#fff;border-color:#fff}
+.cmp{display:grid;grid-template-columns:130px repeat(3,1fr);gap:0 12px;align-items:stretch}
+.cmp .ch{background:var(--navy);color:#fff;border-radius:var(--r) var(--r) 0 0;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.cmp .ch .av{width:40px;height:40px;border-radius:50%;background:var(--amber);color:var(--navy);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.cmp .ch b{display:block;font-size:18px;line-height:1.2}
+.cmp .ch small{display:block;font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin:2px 0}
+.cmp .ch em{display:block;font-style:normal;font-size:12.5px;color:#D3E6F0;line-height:1.35}
+.cmp .rl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 0;border-top:1px solid var(--border);display:flex;align-items:center}
+.cmp .cc{background:var(--surface);font-size:14.5px;line-height:1.4;padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center}
+.cmp .cc:last-child{border-radius:0 0 var(--r) var(--r)}
+.common div{min-height:420px;padding:24px 20px;gap:12px}
+.common span{font-size:17px;line-height:1.5}
+.common .imp{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--border);font-size:15.5px;font-weight:600;line-height:1.4;color:var(--navy)}
+.common .imp i{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-dark);margin-bottom:3px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.q{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:12px 16px}
+.q b{display:block;font-size:16px;color:var(--amber);margin-bottom:3px}
+.q span{font-size:14.5px;line-height:1.45;color:#E2EEF4}
+.jj{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 13px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.4}
+.jj .ph{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.jj i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--amber-dark);margin-bottom:4px}
+.jj .goal{font-weight:700;color:var(--navy);font-size:15px;line-height:1.35;padding:10px;background:var(--amber-20);border-radius:8px;min-height:96px}
+.jj .tasks p{margin:0 0 8px;font-size:13.5px;line-height:1.38;color:var(--text)}
+.jj .tasks em{display:inline-block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.qcol{display:flex;flex-direction:column;gap:10px;min-height:0}
+.qcol .qh{background:var(--navy);color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.qcol .qh span{width:22px;height:22px;border-radius:6px;background:var(--amber);color:var(--navy);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qc{margin:0;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--amber);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.qc blockquote{margin:0;font-size:15.5px;line-height:1.4;font-weight:600;color:var(--navy)}
+.qc figcaption{margin-top:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.qc.pos{border-left-color:var(--green);background:#F4FBF8}
+.qc.neg{border-left-color:var(--coral)}
+.qleg{display:flex;gap:16px;align-items:center}
+.qleg span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.qleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.qleg i.g{background:var(--green)}.qleg i.r{background:var(--coral)}
+
+/* Combined evidence slide */
+.combined-findings h2{margin-bottom:18px}
+.findings-matrix{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:17px;line-height:1.34}
+.findings-matrix thead{background:var(--navy);color:white}
+.findings-matrix thead th:first-child{width:14%;border-top-left-radius:8px}
+.findings-matrix thead th:nth-child(2){width:31%}
+.findings-matrix thead th:nth-child(3){width:30%}
+.findings-matrix thead th:last-child{width:25%;border-top-right-radius:8px}
+.findings-matrix th,.findings-matrix td{padding:10px 13px;vertical-align:top}
+.findings-matrix thead th{font-weight:700;font-size:16px}
+.findings-matrix tbody{background:var(--surface)}
+.findings-matrix tbody th{color:var(--navy);font-weight:750}
+.findings-matrix tbody tr+tr{border-top:1px solid var(--border)}
+.findings-matrix td:last-child{background:#f0f7f4}
+.findings-matrix q{quotes:"«" "»";font-weight:630;color:var(--navy)}
+.findings-matrix small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.findings-note{margin-top:9px}
+@media screen and (max-width:640px){
+  #viewport:has(.combined-findings.active){display:block;overflow-y:auto}
+  #stage:has(.combined-findings.active){width:100%;height:auto;transform:none!important}
+  .combined-findings.active{position:relative;min-height:100svh;overflow:visible;padding:30px 20px 86px}
+  .combined-findings h2{font-size:clamp(26px,6.6vw,34px)}
+  .findings-matrix,.findings-matrix tbody,.findings-matrix tr,.findings-matrix th,.findings-matrix td{display:block}
+  .findings-matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .findings-matrix tbody{background:transparent}
+  .findings-matrix tbody tr{margin-bottom:12px;background:white;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .findings-matrix tbody th{padding:10px 13px;background:var(--navy);color:white}
+  .findings-matrix td{font-size:16px}
+  .findings-matrix td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .combined-findings .foot{left:20px;right:20px;bottom:59px}
+  body:has(.combined-findings.active) #navbar{opacity:1;pointer-events:auto;background:#0b2533;padding:4px;border-radius:8px}
+  body:has(.combined-findings.active) #navbar button{min-width:44px;min-height:44px}
+}
+</style>
+
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- ================= ÅPNING ================= -->
+<section class="slide dark" data-part="Åpning">
+  <div class="title-wrap">
+    <p class="kicker">Frantz UX-delprosjekt</p>
+    <h1>Hva brukerne <span>fortalte oss</span></h1>
+    <p class="title-meta">Kort oppsummering: hva vi har gjort, hva vi fant, hvem brukerne er,<br>og hva vi tar med inn i redesignet<br>Oktober 2026</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Prosess">
+  <p class="kicker">Hva vi har gjort</p>
+  <h2>Åtte brukere viste oss hvordan de bestiller og følger opp</h2>
+  <div class="g2">
+    <div class="stat"><div class="num">8</div><div class="t" style="margin-top:6px">brukerintervjuer</div><p class="small" style="margin:6px 0 0">23. september–23. oktober. Brukerne delte skjerm og viste hvordan de jobber.</p></div>
+    <div class="stat"><div class="num">2</div><div class="t" style="margin-top:6px">admin-intervjuer</div><p class="small" style="margin:6px 0 0">11. september. Rådgivere hos Frantz viste hvordan de setter opp kampanjene.</p></div>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="sn">1</span><b>Intervjuer</b><span>Skjermdeling og samtale med hver bruker</span></div>
+    <div class="step"><span class="sn">2</span><b>42 funn i 5 temaer</b><span>Sortert etter hvor alvorlig og hvor mange</span></div>
+    <div class="step"><span class="sn">3</span><b>3 kunderoller</b><span>Personas og kundereiser fra bestilling til rapport</span></div>
+    <div class="step"><span class="sn">4</span><b>Forslag</b><span>Konkrete ting vi tar med inn i redesignet</span></div>
+  </div>
+  <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px">
+    <span class="small" style="font-weight:700;margin-right:4px">I de seks første brukerintervjuene:</span>
+    <span class="label navy">To rådgivere, stort byrå</span>
+    <span class="label navy">Integrasjonspartner</span>
+    <span class="label navy">HR-rådgiver, kommune</span>
+    <span class="label navy">Rekrutterer, lite rekrutteringsfirma</span>
+    <span class="label navy">Daglig leder, rekrutteringsfirma</span>
+  </div>
+  <p class="small" style="margin-top:14px">De 42 funnene kommer fra den opprinnelige analysen, før de to siste brukerintervjuene. Funnene viser mønstre fra et lite utvalg.</p>
+</section>
+
+<!-- ================= FUNN ================= -->
+<section class="slide dark" data-part="Funn">
+  <div class="takeaway">
+    <p class="kicker">Kort fortalt</p>
+    <h2>Tjenesten er god.<br>Portalen er tungvint.</h2>
+    <p class="team-feedback">Brukerne satte pris på raske svar, gode råd og hjelp med målretting fra Frantz-teamet.</p>
+    <p class="more"><a id="full-findings" href="../Frantz/0-til-kunden/frantz-overlevering/research/alle-funn.html" target="_blank" rel="noopener">Se alle 42 funn, med skjermbilder og sitater →</a></p>
+  </div>
+</section>
+
+<section class="slide combined-findings" data-part="Funn">
+  <p class="kicker">Med brukernes egne ord</p>
+  <h2>Hvor det stopper opp, og hva som fungerer</h2>
+  <table class="findings-matrix">
+    <thead>
+      <tr><th scope="col">Tema</th><th scope="col">Dette sa brukerne</th><th scope="col">Her blir det vanskelig</th><th scope="col">Dette vil vi beholde</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Portalen</th>
+        <td data-label="Dette sa brukerne"><q>Så rotete og så lite brukervennlig.</q><small>Byrårådgiver</small></td>
+        <td data-label="Her blir det vanskelig">Kampanjer er vanskelige å finne. Aktive filtre er lette å overse.</td>
+        <td data-label="Dette vil vi beholde">Varsel på e-post når kampanjen er i gang.</td>
+      </tr>
+      <tr>
+        <th scope="row">Dialogen</th>
+        <td data-label="Dette sa brukerne"><q>Hvis jeg har fire oppdrag gående samtidig, så er det litt sånn: ok, hva er det du har svart på der?</q><small>Strategisk rådgiver</small></td>
+        <td data-label="Her blir det vanskelig">Hvert svar kommer som en ny e-post. Det er vanskelig å se hvilket oppdrag det gjelder.</td>
+        <td data-label="Dette vil vi beholde">Raske svar og direkte kontakt med Frantz.</td>
+      </tr>
+      <tr>
+        <th scope="row">Bestillingen</th>
+        <td data-label="Dette sa brukerne"><q>Jeg får ikke et tilbud fra dem. Jeg forteller dem dette er rammen.</q><small>Rekrutterer</small></td>
+        <td data-label="Her blir det vanskelig">Frantz AI kan foreslå et budsjett over rammen. Informasjon fra Connect må fylles inn igjen.</td>
+        <td data-label="Dette vil vi beholde">Fritekst og opplasting av ferdige annonser.</td>
+      </tr>
+      <tr>
+        <th scope="row">Målrettingen</th>
+        <td data-label="Dette sa brukerne"><q>Jeg må jo bare gjette på den som er best.</q><small>Integrasjonspartner</small></td>
+        <td data-label="Her blir det vanskelig">Brukeren blir usikker på hvilken kategori som passer.</td>
+        <td data-label="Dette vil vi beholde">Frantz kan hjelpe med å velge og justere målgruppen.</td>
+      </tr>
+      <tr>
+        <th scope="row">Rapporten</th>
+        <td data-label="Dette sa brukerne"><q>Mitt spørsmål er: compared to what?</q><small>Rekrutterer</small></td>
+        <td data-label="Her blir det vanskelig">Tallene mangler sammenligning. Klikk på «Søk» sier ikke hvor mange som søkte.</td>
+        <td data-label="Dette vil vi beholde">En statistikklenke rådgiveren kan dele med kunden.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small findings-note">Sitatene er lett språkvasket, som i den opprinnelige oppsummeringen.</p>
+</section>
+
+<!-- ================= PERSONAS ================= -->
+<section class="slide" data-part="Personas">
+  <p class="kicker">Hvem bruker Frantz</p>
+  <h2 style="margin-bottom:16px">Tre kunderoller, med ulike mål og ulik måte å bestille på</h2>
+  <div class="cmp">
+    <div class="rl"></div>
+    <div class="ch"><span class="av">BR</span><div><b>Byrårådgiver</b><small>2 intervjuer</small><em>Stort byrå som bestiller for egne sluttkunder</em></div></div>
+    <div class="ch"><span class="av">IP</span><div><b>Integrasjonspartner</b><small>1 intervju</small><em>Partner med egen plattform som vil bestille via API</em></div></div>
+    <div class="ch"><span class="av">HR</span><div><b>HR-rådgiver / rekrutterer</b><small>3 intervjuer</small><em>Kommune og to rekrutteringsfirmaer</em></div></div>
+    <div class="rl">Vil oppnå</div>
+    <div class="cc">Flest mulig relevante søkere, og kunne vise sluttkunden hva pengene ga</div>
+    <div class="cc">Gode resultater for kunden, til prisen i pakken</div>
+    <div class="cc">Nok kvalifiserte søkere, innenfor budsjettet</div>
+    <div class="rl">Bestiller for</div>
+    <div class="cc">Egne sluttkunder, private og offentlige</div>
+    <div class="cc">Kunder som kjøper pakker i partnerens plattform</div>
+    <div class="cc">En leder i kommunen, eller en kunde</div>
+    <div class="rl">Hvor mye</div>
+    <div class="cc">5–15 i uken, noen ganger flere per dag</div>
+    <div class="cc">0–12 i uken</div>
+    <div class="cc">Kommunen 20–40 i året. Rekrutteringsfirmaene et par til fem i måneden</div>
+    <div class="rl">Produkt</div>
+    <div class="cc">Nesten bare Tailored</div>
+    <div class="cc">Nesten bare Tailored. Frantz AI blir for dyrt</div>
+    <div class="cc">Autopublish for enkle stillinger, Tailored for komplekse</div>
+    <div class="rl">Materiell</div>
+    <div class="cc">Lager det selv, i kundens profil. Trenger landingsside</div>
+    <div class="cc">Lager det selv, også video. Trenger ikke landingsside</div>
+    <div class="cc">Frantz lager det, eller de lager det selv. Trenger landingsside</div>
+    <div class="rl">Budsjett</div>
+    <div class="cc">Sjelden under ca. 5 000–10 000 kr</div>
+    <div class="cc">Faste pakker og priser</div>
+    <div class="cc">Fast ramme eller faste pakker</div>
+  </div>
+  <p class="keep" style="margin-top:12px;font-size:15px"><b>Felles for alle tre:</b> verdien er målrettingen, prisen styrer hva de bestiller, og dialogen med Frantz går på e-post og telefon.</p>
+</section>
+
+<!-- ================= KUNDEREISE ================= -->
+<section class="slide" data-part="Kundereise">
+  <p class="kicker">Felles kundereise</p>
+  <h2 style="margin-bottom:14px">Hva brukerne prøver å få til i hver fase</h2>
+  <div class="g5 grow" style="gap:10px;grid-template-columns:.9fr 1.35fr .95fr 1.1fr 1fr">
+    <div class="jj"><div class="ph">1 · Plan og godkjenning</div><div class="goal"><i>Mål</i>Få et ja til plan og pris</div><div class="tasks"><i>Oppgaver</i>
+      <p><em>Byrå</em>Lager medieplan. Sluttkunden godkjenner.</p>
+      <p><em>HR</em>Kommunen ber Frantz om tilbud. Rekrutteringsfirmaene anbefaler pakke eller budsjett selv, og kunden sier ja.</p>
+    </div></div>
+    <div class="jj"><div class="ph">2 · Bestille hos Frantz</div><div class="goal"><i>Mål</i>Finne stillingen og bestille raskt, uten å skrive alt på nytt</div><div class="tasks"><i>Oppgaver</i>
+      <p><em>Byrå</em>Fyller ut skjemaet med fritekst og eget materiell.</p>
+      <p><em>Partner</em>Leter etter stillingen i Connect og taster inn bestillingen på nytt.</p>
+      <p><em>HR</em>Kommunen sier «kjør» på e-post. Rekrutteringsfirmaene bestiller selv i portalen.</p>
+      <p><em>HR</em>Ett rekrutteringsfirma lager stillingen i Connect først for å få pikselen.</p>
+    </div></div>
+    <div class="jj"><div class="ph">3 · Korrektur og godkjenning</div><div class="goal"><i>Mål</i>Få godkjenning uten mange runder</div><div class="tasks"><i>Oppgaver</i>
+      <p><em>Byrå</em>Godkjenner Frantz sine forslag på e-post.</p>
+      <p><em>HR</em>Ett rekrutteringsfirma sender Frantz sine utkast videre til kunden, i runder.</p>
+    </div></div>
+    <div class="jj"><div class="ph">4 · Live og oppfølging</div><div class="goal"><i>Mål</i>Vite at kampanjen går bra, uten å måtte følge med selv</div><div class="tasks"><i>Oppgaver</i>
+      <p><em>Byrå</em>Sender lenker til kunden.</p>
+      <p><em>Partner</em>Venter på e-post om at kampanjen er live. Følger den i egen plattform via API.</p>
+      <p><em>HR</em>Kommunen sender interessenter til lederen. Rekrutteringsfirmaene følger dem opp selv.</p>
+      <p><em>HR</em>Rekrutteringsfirmaene ringer Frantz hvis det kommer få søkere.</p>
+    </div></div>
+    <div class="jj"><div class="ph">5 · Rapport og evaluering</div><div class="goal"><i>Mål</i>Vise hva kampanjen ga</div><div class="tasks"><i>Oppgaver</i>
+      <p><em>Byrå</em>Sender statistikklenken til kunden når kampanjen starter, så kunden kan følge tallene selv.</p>
+      <p><em>Partner</em>Henter tallene via API til egen plattform.</p>
+      <p><em>HR</em>Følger med på antall søkere i eget rekrutteringssystem.</p>
+    </div></div>
+  </div>
+  <p class="small" style="margin-top:10px"><b>Byrå</b> = byrårådgiver · <b>Partner</b> = integrasjonspartner · <b>HR</b> = HR-rådgiver / rekrutterer</p>
+</section>
+
+
+
+
+
+</div></div>
+
+<div id="notesPanel" hidden><div id="notesBody"></div></div>
+<div id="help">← → bla · F fullskjerm</div>
+<div id="navbar"><button id="prevBtn" aria-label="Forrige">←</button><span id="counter">1 / 1</span><button id="nextBtn" aria-label="Neste">→</button><button id="notesBtn" hidden>Notater</button></div>
+
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function el(sel,root){return (root||document).querySelector(sel);}
+function els(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+
+if(location.hostname==='127.0.0.1' && location.port==='8767'){
+  el('#full-findings').href='http://127.0.0.1:8768/alle-funn.html';
+}
+var slides=els('.slide'), cur=0, total=slides.length;
+slides.forEach(function(s,i){
+  var f=document.createElement('div'); f.className='foot';
+  f.innerHTML='<span><span class="part">'+esc(s.getAttribute('data-part')||'')+'</span> · Frantz · Kort oppsummering</span><span>'+(i+1)+' / '+total+'</span>';
+  s.appendChild(f);
+});
+function fit(){ var sc=Math.min(window.innerWidth/1280, window.innerHeight/720); el('#stage').style.transform='scale('+sc+')'; }
+function go(n){
+  cur=Math.max(0,Math.min(total-1,n));
+  slides.forEach(function(s,i){ s.classList.toggle('active',i===cur); });
+  el('#viewport').scrollTop=0;
+  el('#progress').style.width=((cur+1)/total*100)+'%';
+  el('#counter').textContent=(cur+1)+' / '+total;
+  var n2=el('.notes',slides[cur]); el('#notesBody').innerHTML=n2?n2.innerHTML:'<p class="small">Ingen notater.</p>';
+  if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+}
+window.addEventListener('resize',fit);
+window.addEventListener('hashchange',function(){ var n=parseInt(location.hash.slice(1),10); if(n) go(n-1); });
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!(e.target.closest&&e.target.closest('button')))){ go(cur+1); e.preventDefault(); }
+  else if(k==='ArrowLeft'||k==='PageUp'){ go(cur-1); e.preventDefault(); }
+  else if(k==='Home'){ go(0); } else if(k==='End'){ go(total-1); }
+  
+  else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen&&document.exitFullscreen(); }
+});
+el('#prevBtn').onclick=function(){go(cur-1);};
+el('#nextBtn').onclick=function(){go(cur+1);};
+el('#notesBtn').onclick=function(){el('#notesPanel').classList.toggle('on');};
+var idleT; function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(function(){document.body.classList.add('idle');},2500); }
+document.addEventListener('mousemove',wake); wake();
+fit();
+go((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>

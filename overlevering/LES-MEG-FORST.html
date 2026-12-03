@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlevering – Frantz kampanjeportal</title>
+<style>
+  :root {
+    --navy: #0C3F59; --navy-deep: #082C3F; --amber: #F6A321;
+    --ink: #13212B; --muted: #4A5D69; --line: #D5DEE3; --bg: #F5F7F8; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.6 Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { background: var(--navy); color: #fff; padding: 48px 16px 40px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header p { margin: 0 0 8px; color: #C9D8E0; font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+  h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; font-weight: 700; }
+  header .lead { color: #E6EEF2; font-size: 18px; font-weight: 400; max-width: 60ch; letter-spacing: 0; }
+  main { padding: 32px 16px 64px; }
+  h2 { font-size: 22px; font-weight: 700; color: var(--navy); margin: 40px 0 12px; }
+  h2:first-child { margin-top: 0; }
+  p { max-width: 68ch; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card code { font-size: 14px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { background: #E8EEF1; padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+  pre { background: var(--navy-deep); color: #fff; padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 15px; }
+  pre code { background: none; padding: 0; color: inherit; }
+  ol, ul { padding-left: 1.3em; max-width: 68ch; }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #EDF1F3; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  a { color: var(--navy); font-weight: 600; }
+  a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+  .note { border-left: 4px solid var(--amber); background: #FFF7EA; padding: 12px 16px; border-radius: 0 12px 12px 0; max-width: 68ch; }
+  @media (max-width: 600px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    td { border: 0; padding: 4px 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p>Overlevering · november 2026</p>
+    <h1>Frantz kampanjeportal</h1>
+    <p class="lead">Ny kampanjeportal for Frantz-kunder: research, designsystem og en klikkbar prototype av hele flyten, fra innlogging til rapport.</p>
+  </div>
+</header>
+<main class="wrap">
+
+  <h2>Hva ligger i denne pakken</h2>
+  <div class="grid">
+    <div class="card"><h3>Prototype og designsystem</h3><p>Mappen <code>prototype/</code>. Alle sidene i portalen, stilguiden og komponentbiblioteket.</p></div>
+    <div class="card"><h3>Research</h3><p>Mappen <code>research/</code>. Funn fra brukerintervjuene, kort oppsummering og kundereiser.</p></div>
+    <div class="card"><h3>Designbeslutninger</h3><p><a href="designbeslutninger.md">designbeslutninger.md</a>. De viktigste valgene og hvorfor.</p></div>
+    <div class="card"><h3>Utviklernotater</h3><p><a href="utviklernotater.md">utviklernotater.md</a>. Hva som bare er demo, og hva som må bygges.</p></div>
+  </div>
+
+  <h2>Slik åpner du prototypen</h2>
+  <ol>
+    <li>Pakk ut zip-filen.</li>
+    <li>Åpne et terminalvindu i mappen <code>prototype</code>.</li>
+    <li>Kjør kommandoen under.</li>
+    <li>Gå til <code>http://127.0.0.1:8080/</code> i nettleseren.</li>
+  </ol>
+<pre><code>python3 -m http.server 8080</code></pre>
+  <p class="note">Bruk en lokal server. Hvis du dobbeltklikker på filene, virker ikke alle sidene.</p>
+
+  <h2>Start her i prototypen</h2>
+  <table>
+    <thead><tr><th>Side</th><th>Hva du ser</th></tr></thead>
+    <tbody>
+      <tr><td><a href="prototype/portal/login.html">Logg inn</a></td><td>Start på portalen. Demo-bruker er Kari Hansen, Nordlys Rekruttering AS. Alle passord virker.</td></tr>
+      <tr><td><a href="prototype/portal/dashboard.html">Hjem</a></td><td>Det som venter på kunden, aktive kampanjer og tempo.</td></tr>
+      <tr><td><a href="prototype/portal/campaigns.html">Kampanjer</a></td><td>Alle kampanjer som tavle eller liste.</td></tr>
+      <tr><td><a href="prototype/portal/ny-kampanje.html">Ny kampanje</a></td><td>Bestilling fra stilling, lenke, tekst eller vedlegg, med oppsummering og godkjenning.</td></tr>
+      <tr><td><a href="prototype/portal/campaign.html?id=129041">Aktiv kampanje</a></td><td>Kampanjeside med innsikt, annonser og interessenter.</td></tr>
+      <tr><td><a href="prototype/portal/rapport.html?id=128984">Rapport</a></td><td>Resultat for en avsluttet kampanje.</td></tr>
+      <tr><td><a href="prototype/portal-redesign.html">Alle sider</a></td><td>Oversikt over hver side i portalen.</td></tr>
+      <tr><td><a href="prototype/style-guide.html">Stilguide</a></td><td>Farger, typografi, ikoner, avstand og regler.</td></tr>
+      <tr><td><a href="prototype/component-library.html">Komponenter</a></td><td>Hver komponent med forhåndsvisning og kode.</td></tr>
+      <tr><td><a href="prototype/losninger.html">Løsninger</a></td><td>Hvert funn fra intervjuene, med status og hvor det er løst.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Research</h2>
+  <ul>
+    <li><a href="research/kort-oppsummering.html">Kort oppsummering</a> – presentasjonen fra møtet: det viktigste fra intervjuene. Bla med piltastene.</li>
+    <li><a href="research/alle-funn.html">Alle 42 funn</a> – med skjermbilder av dagens portal.</li>
+    <li><a href="research/kundereiser-og-research.html">Kundereiser og research</a> – personas og kundereiser.</li>
+  </ul>
+  <p>Personene i researchen er anonymisert. De er omtalt med rolle, ikke navn.</p>
+
+  <h2>Viktig å vite</h2>
+  <ul>
+    <li>Prototypen viser designet. Koden er ikke laget for produksjon.</li>
+    <li>Alle data er oppdiktet. Demoen står fast på 30.09.2026.</li>
+    <li>Det brukeren gjør, lagres bare i egen nettleser. E-post og varsler er simulert.</li>
+    <li>Rådgiver-innboksen og AI-assistenten er ideer, ikke en del av første versjon.</li>
+  </ul>
+
+</main>
+</body>
+</html>
