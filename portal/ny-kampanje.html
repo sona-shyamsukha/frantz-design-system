@@ -15,6 +15,8 @@
   .sum-id { margin: var(--space-2) 0 0; color: var(--text-muted); font: var(--type-support); font-variant-numeric: tabular-nums; }
   .lagret { display: flex; align-items: center; gap: var(--space-6); margin: var(--space-8) 0 0; color: var(--text-muted); font: var(--type-support); }
   .lagret .icon-lucide { flex: none; }
+  /* One plain line under the title on step 1: how Frantz uses AI, and that a person checks it */
+  .steg-hode__ki { max-width: 60ch; margin: var(--space-8) 0 0; color: var(--text-body); font: var(--type-body); }
   .lagret .icon-lucide { color: var(--color-green); }
   .lagret--lagrer .icon-lucide { color: var(--text-faint); }
   .lagret--feil, .lagret--feil .icon-lucide { color: var(--text-danger-moderate); }
@@ -1092,6 +1094,7 @@
               <h1 class="text-h2 steg-hode__side" id="side-tittel">Opprett kampanje</h1>
               <button class="btn btn--ghost kladd-slett" type="button" id="kladd-slett" aria-haspopup="dialog" hidden><span class="icon-lucide icon-lucide--trash-2" aria-hidden="true"></span>Slett kladd</button>
             </div>
+            <p class="steg-hode__ki" id="ki-forklaring">Vi bruker KI til å lage et forslag ut fra det du skriver og laster opp. Du ser over forslaget, og en rådgiver i Frantz sjekker alt før noe publiseres.</p>
             <p class="lagret lagret--lagrer" id="lagret" role="status" aria-live="polite" aria-atomic="true"><span class="icon-lucide icon-lucide--clock" id="lagret-ikon" aria-hidden="true"></span><span id="lagret-tekst">Endringer lagres automatisk</span></p>
         <details class="ordre-meny" id="ordre-oppsummering" hidden>
           <summary class="ordre-linje">
@@ -4414,6 +4417,7 @@
     // Phone and tablet: the bar at the bottom carries the next step, and «Bestill» on the last one
     document.body.classList.toggle('nk-steg-4', sist);
     document.body.classList.toggle('nk-steg-3', n === 3);
+    $('ki-forklaring').hidden = n !== 1; // the AI line explains the start, so it shows on step 1 only
     $('ordre-oppsummering').open = false;
     synkSummaryPanel();
     $('mobil-tilbake').hidden = n === 1; // back sits beside «Neste» in the phone footer
