@@ -3,6 +3,7 @@
 Updated 03.11.2026.
 
 ## In progress
+- 03.12, branch `atelier/bestilt-godkjenning-tekst`: ordered campaign page, step 2 «Dere godkjenner annonsene» now says Frantz uses the customer's ad to make the finished ads for each channel, and sends an email with links to approve them before anything is published (if Frantz designs, it says Frantz makes the ads).
 - 03.12, branch `atelier/oppsummering-materiell`: Ny kampanje summary (step 4). Empty «Materiell» shows a «Lag eller last opp annonsen» button that opens the same ad studio as «Endre». Empty «Vedlegg» shows the same file drop as step 1 (PDF or Word, max 10 MB); other files get an error message.
 - 03.12, branch `atelier/kladd-slettet-varsel`: Kampanjer, the «Kladden … er slettet» notice now shows once, right after the delete. It has a close button (X), and a refresh does not bring it back. «Angre» still works while the notice is on screen.
 - 03.12, branch `atelier/smafiks-hjem-status` (not committed): Ny kampanje step 1 has one line under «Opprett kampanje» that says Frantz uses KI to make a suggestion, the user checks it, and a Frantz adviser checks it before anything is published. No box on the right (that place is for «Din bestilling»). Waiting for Sona to approve on localhost, then a Vercel preview.
