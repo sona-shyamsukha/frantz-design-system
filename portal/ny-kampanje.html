@@ -837,6 +837,7 @@
   .v2-rad__verdi { margin: 0; color: var(--text-heading); font-weight: var(--font-weight-semibold); }
   .v2:focus { outline: none; }
   .v2-rad__verdi--tom { color: var(--text-muted); font-weight: var(--font-weight-normal); }
+  .v2-lag-annonse { justify-self: start; }
   .v2-rad__navn, .v2-rad__verdi { min-width: 0; overflow-wrap: anywhere; }
   .v2-rad--mangler .v2-rad__verdi { color: var(--color-amber-ink); }
   .v2-rad--obligatorisk .v2-rad__verdi { display: flex; align-items: center; gap: var(--space-8); }
@@ -2066,6 +2067,43 @@
     if (tilstand.materiell === 'bygg' && tilstand.annonse.egetBilde) navn.push(tilstand.annonse.filnavn || 'Bilde fra mediebiblioteket');
     return navn.join(', ');
   }
+  // «Lag annonsen» on the summary opens the same ad studio as «Endre»
+  function v2LagAnnonseKnapp() {
+    var knapp = document.createElement('button');
+    knapp.type = 'button'; knapp.className = 'btn btn--secondary btn--sm v2-lag-annonse';
+    knapp.innerHTML = '<span class="icon-lucide icon-lucide--plus" aria-hidden="true"></span>Lag annonsen';
+    knapp.addEventListener('click', function () { v2Apne('materiell'); });
+    return knapp;
+  }
+  // «Vedlegg» on the summary: the same file drop as in the first step, for PDF and Word
+  function v2Slipp() {
+    var boks = document.createElement('div'), slipp = document.createElement('div'), input = document.createElement('input'), feil = document.createElement('p');
+    slipp.className = 'pdf-rad'; slipp.setAttribute('role', 'group'); slipp.setAttribute('aria-label', 'Legg ved filer');
+    slipp.innerHTML = '<span class="icon-lucide icon-lucide--paperclip" aria-hidden="true"></span><span class="pdf-rad__tekst">Dra filer hit, eller <button class="link" type="button">velg filer</button>. PDF eller Word, maks 10 MB per fil.</span>';
+    input.type = 'file'; input.hidden = true; input.multiple = true; input.accept = '.pdf,.docx,.doc';
+    input.setAttribute('aria-label', 'Velg PDF eller Word');
+    feil.className = 'feil'; feil.setAttribute('role', 'alert'); feil.hidden = true;
+    function legg(filer) {
+      var ok = [], avvist = [];
+      Array.prototype.forEach.call(filer, function (f) { (/\.(pdf|docx?)$/i.test(f.name) && f.size <= 10 * 1024 * 1024 ? ok : avvist).push(f); });
+      var melding = avvist.length ? avvist.map(function (f) { return f.name; }).join(', ') + ' ble ikke lagt til. Velg PDF eller Word på maks 10 MB per fil.' : '';
+      if (!ok.length) { feil.textContent = melding; feil.hidden = !melding; return; }
+      leggTilVedlegg(ok); v2Tegn();
+      // The row now lists the files. Keep focus there, and say what was left out.
+      var rad = document.querySelector('.v2-rad[data-v2="fil"]');
+      if (!rad) return;
+      if (melding) { var f2 = document.createElement('p'); f2.className = 'feil'; f2.setAttribute('role', 'alert'); f2.textContent = melding; rad.appendChild(f2); }
+      rad.setAttribute('tabindex', '-1'); rad.focus();
+    }
+    slipp.querySelector('button').addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () { legg(this.files); this.value = ''; });
+    slipp.addEventListener('dragover', function (e) { e.preventDefault(); this.classList.add('dra-over'); });
+    slipp.addEventListener('dragleave', function () { this.classList.remove('dra-over'); });
+    slipp.addEventListener('drop', function (e) { e.preventDefault(); this.classList.remove('dra-over'); legg(e.dataTransfer.files); });
+    slipp.appendChild(input);
+    boks.append(slipp, feil);
+    return boks;
+  }
   function v2FerdigeListe() {
     var liste = document.createElement('ul');
     liste.className = 'v2-ferdige'; liste.setAttribute('aria-label', 'Ferdige annonser');
@@ -2292,6 +2330,9 @@
           tekst.append(' ', merke); forslagVist = true;
         }
         rad.append(navn, tekst);
+        // Empty «Materiell» and «Vedlegg» get an action instead of grey text, so the next step is clear
+        if (!verdi && felt[0] === 'materiell') tekst.replaceWith(v2LagAnnonseKnapp());
+        if (!verdi && felt[0] === 'fil') { rad.classList.add('v2-rad--apen'); tekst.replaceWith(v2Slipp()); }
         if (felt[0] === 'materiell' && verdi === 'Ferdig materiell' && tilstand.ferdige.length) rad.appendChild(v2FerdigeListe());
         blokk.appendChild(rad);
       });
