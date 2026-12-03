@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frantz · Presentasjonsmanus · 1. desember 2026</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{color-scheme:light;--ink:#18313f;--muted:#506674;--blue:#0c3f59;--accent:#a36508;--line:#d6e2e8;--paper:#fff;--wash:#f1f5f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+  main{max-width:54rem;margin:auto;padding:clamp(1.2rem,4vw,3rem)}
+  h1,h2,h3{color:var(--blue);line-height:1.16;text-wrap:balance}
+  h1{font-size:clamp(2.2rem,7vw,3.7rem);letter-spacing:-.05em;margin:.35rem 0}
+  h2{font-size:clamp(1.4rem,3.5vw,1.9rem);letter-spacing:-.023em;margin:.35rem 0 .8rem}
+  h3{font-size:1rem;margin:1.25rem 0 .25rem}
+  p{margin:.7rem 0}
+  a{color:var(--blue);text-underline-offset:.15em}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .label{color:var(--accent);font-size:.78rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+  .sub,.cue,footer{color:var(--muted)}
+  nav{border-block:1px solid var(--line);margin:1.6rem 0;padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+  nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+  section,aside,details{background:var(--paper);border:1px solid var(--line);border-radius:.75rem;margin:1rem 0;padding:clamp(1rem,4vw,1.8rem)}
+  .cue{border-left:3px solid #e6b264;padding-left:.85rem;font-size:.96rem}
+  summary{cursor:pointer;font-weight:700;color:var(--blue)}
+  footer{font-size:.93rem;margin:1.5rem 0}
+  li+li{margin-top:.4rem}
+  @media print{body{background:white;font-size:10.5pt}main{max-width:none;padding:0}nav{display:none}section,aside{break-inside:avoid;padding:12pt}a{color:inherit}}
+
+  .cue b,.cue strong{color:var(--blue)}
+  .cue a{white-space:normal}
+  .backup p:last-child{margin-bottom:0}
+  details[open] summary{margin-bottom:.8rem}
+  @media print{details{display:none}section{break-inside:auto}h2{break-after:avoid}}
+
+  .part-heading{margin:2.3rem 0 1rem;border-bottom:1px solid var(--line);padding-bottom:.7rem}
+  .part-heading h2{margin:.2rem 0}
+  .speaker-label{font-weight:750;font-size:.78rem;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin:1rem 0 .1rem}
+  .speaker-label+p{margin-top:.2rem}
+  .jump-index ul{margin:.75rem 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+  .jump-index li{margin:0}
+  .jump-index a{display:inline-block;padding:.3rem 0}
+
+  .prompter-entry{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border-radius:.5rem;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+  .is-prompter{height:100dvh;overflow:hidden;background:#101c24;color:#f7f4ee}
+  .prompter[hidden]{display:none}
+  .prompter{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color-scheme:dark;--prompter-line:#3d4d58;--prompter-muted:#b7c4cc;--prompter-accent:#f6bb65}
+  .prompter-toolbar,.prompter-controls{padding:.65rem clamp(1rem,4vw,3rem);display:flex;align-items:center;gap:.55rem;background:#182731}
+  .prompter-toolbar{flex-wrap:wrap;border-bottom:1px solid var(--prompter-line)}
+  .prompter-toolbar select{flex:1 1 16rem;min-width:0;width:100%}
+  .prompter button,.prompter select,.prompter-toolbar a{min-height:44px;border:1px solid var(--prompter-line);border-radius:.4rem;padding:.35rem .8rem;background:#243642;color:#f7f4ee;font:inherit}
+  .prompter-toolbar a{display:inline-flex;align-items:center;text-decoration:none}
+  .prompter button{cursor:pointer}
+  .prompter button:disabled{opacity:.45;cursor:default}
+  .prompter :focus-visible{outline:2px solid var(--prompter-accent)}
+  .prompter-scroll{overflow-y:auto;padding:clamp(1rem,4vw,3rem)}
+  .prompter-frame{max-width:76rem;margin:auto}
+  .prompter-label{margin:0 0 .3rem;font-size:.9rem;color:var(--prompter-accent)}
+  .prompter h2{color:#f7f4ee;margin:0 0 1.35rem;font-size:clamp(1.35rem,3.1vw,2.3rem)}
+  .prompter-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,20rem);gap:clamp(1.1rem,4vw,4rem);align-items:start}
+  .prompter-words{font-size:var(--reading-size,clamp(1.75rem,4vw,3rem));line-height:1.42;max-width:37ch;overflow-wrap:anywhere}
+  .prompter-words p{margin:0 0 .85em}
+  .prompter-notes,.prompter-notes details{margin:0;background:#182731;color:var(--prompter-muted);border:1px solid var(--prompter-line);border-radius:.5rem;padding:.65rem .85rem}
+  .prompter-notes summary,.prompter-notes .cue strong,.prompter-notes a{color:var(--prompter-accent)}
+  .prompter-notes .cue{color:inherit;padding:0;border:0}
+  .prompter-notes details{margin-top:.8rem}
+  .prompter-controls{margin:0;justify-content:space-between;border-top:1px solid var(--prompter-line)}
+  .prompter-position{text-align:center;color:var(--prompter-muted);font-variant-numeric:tabular-nums}
+  .prompter-controls .next{background:var(--prompter-accent);color:#101c24;border-color:transparent;font-weight:750}
+  .prompter-sync{margin:0;font-size:.83rem;color:var(--prompter-muted)}
+  .presenter-link{margin-left:.55rem}
+  .is-viewer{height:100dvh;overflow:hidden;background:#0b2533;color:#fff}
+  .live-view[hidden]{display:none}
+  .live-view{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr)}
+  .live-view header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem .85rem;background:#0b2533}
+  .live-view nav{margin:0;padding:0;border:0;gap:.3rem}
+  .live-view button{min-height:44px;padding:.25rem .75rem;border:1px solid #58717f;border-radius:.35rem;background:transparent;color:#fff;font:inherit;cursor:pointer}
+  .live-view button[aria-pressed="true"]{background:#f6bb65;border-color:#f6bb65;color:#0b2533;font-weight:700}
+  .live-view iframe{width:100%;height:100%;display:block;border:0;background:#0b2533}
+  @media(max-width:760px){
+    .prompter-content{grid-template-columns:minmax(0,1fr)}
+    .prompter-notes{grid-row:1}
+    .prompter-toolbar{padding:.45rem .7rem}
+    .prompter-toolbar select{flex-basis:100%}
+  }
+  @media print{
+    .is-prompter{height:auto;overflow:visible}
+    .is-prompter main[hidden]{display:block}
+    .prompter{display:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Privat manus · 1. desember 2026</p>
+    <h1>Frantz-gjennomgangen</h1>
+    <p class="sub">13.00–14.00 · Ca. 10 min innsikt, 40 min demo, 10 min til spørsmål og overlevering. Tidene er forslag.</p>
+    <p><a href="frantz-kort-oppsummering-mote-2026-12-01.html#1" target="_blank" rel="noopener">Åpne møteversjonen ↗</a> · <a id="original-slides" href="../Frantz/0-til-kunden/frantz-overlevering/research/kort-oppsummering.html#1" target="_blank" rel="noopener">Åpne originalen ↗</a></p>
+    <p><a class="prompter-entry" href="?vis=prompter#innsikt">Åpne teleprompter</a> <a class="presenter-link" href="http://127.0.0.1:8767/frantz-manus-2026-12-01.html?vis=fremvisning" target="_blank" rel="noopener">Åpne fremvisning ↗</a></p>
+  </header>
+  <nav aria-label="Hopp til del">
+    <a href="#innsikt">Innsikt</a>
+    <a href="#prototype">Prototypen</a>
+    <a href="#hjem">Hjem og kampanjer</a>
+    <a href="#bestilling">Ny kampanje</a>
+    <a href="#oppfolging">Oppfølging og rapport</a>
+    <a href="#resten">Resten av portalen</a>
+    <a href="#designsystem">Designsystem</a>
+    <a href="#overlevering">Overlevering</a>
+  </nav>
+  <details class="jump-index">
+    <summary>Gå rett til en slide eller prototypeside</summary>
+    <ul aria-label="Slides">
+      <li><a href="#innsikt">Slide 1</a></li>
+      <li><a href="#slide-2">Slide 2</a></li>
+      <li><a href="#slide-3">Slide 3</a></li>
+      <li><a href="#slide-4">Slide 4</a></li>
+      <li><a href="#slide-5">Slide 5</a></li>
+      <li><a href="#slide-6">Slide 6</a></li>
+    </ul>
+    <ul aria-label="Prototypesider">
+      <li><a href="#hjem">Hjem · eksisterende kunde</a></li>
+      <li><a href="#hjem-ny">Hjem · ny kunde</a></li>
+      <li><a href="#kampanjer">Kampanjer · tavle, liste og arkiv</a></li>
+      <li><a href="#bestilling">Ny kampanje</a></li>
+      <li><a href="#oppfolging">Godkjenning · mottakerens side</a></li>
+      <li><a href="#bestilt">Bestilt · Barnehagelærer Drammen</a></li>
+      <li><a href="#korrektur">Under arbeid · Helsefagarbeider Tromsø</a></li>
+      <li><a href="#annonse">Se annonsen · forhåndsvisning</a></li>
+      <li><a href="#aktiv">Aktiv · Sykepleier Oslo</a></li>
+      <li><a href="#landingsside">Rediger kampanjesiden</a></li>
+      <li><a href="#rapport">Avsluttet · rapport for Sykepleier Bodø</a></li>
+      <li><a href="#delt-rapport">Delt rapport · slik kunden ser den</a></li>
+      <li><a href="#resten">Stillinger · Connect</a></li>
+      <li><a href="#kalkulator">Tilbudskalkulator</a></li>
+      <li><a href="#pakker">Lagrede pakker</a></li>
+      <li><a href="#medier">Mediebibliotek</a></li>
+      <li><a href="#firma">Firmainnstillinger</a></li>
+      <li><a href="#sporing">Firmainnstillinger · Sporingskode</a></li>
+      <li><a href="#profil">Min profil</a></li>
+      <li><a href="#innlogging">Innlogging</a></li>
+      <li><a href="#glemt-passord">Glemt passord</a></li>
+      <li><a href="#nytt-passord">Nytt passord</a></li>
+      <li><a href="#assistent">Frantz-assistenten</a></li>
+      <li><a href="#radgiver">Frantz-rådgiverens innboks</a></li>
+    </ul>
+  </details>
+
+  <header class="part-heading"><p class="label">Del 1</p><h2>Innsikten, slide for slide</h2></header>
+  <section id="innsikt">
+    <p class="label">00–01 · Slide 1</p>
+    <h2>Hva brukerne fortalte oss</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne slide 1. Bli på forsiden mens du setter rammen for møtet.</p>
+    <p class="speaker-label">Si</p>
+    <p>Da tenker jeg at vi begynner med en kort oppsummering av innsikten. Jeg viser litt av det vi fant i intervjuene, og så går vi inn i portalen. Der kan jeg vise hva jeg tok med meg fra intervjuene da jeg tegnet den på nytt.</p>
+  </section>
+  <section id="slide-2">
+    <p class="label">01–03 · Slide 2</p>
+    <h2>Åtte brukere viste oss hvordan de bestiller og følger opp</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på prosessen fra intervjuer og skjermdeling til funn og forslag.</p>
+      <p class="speaker-label">Si</p>
+    <p>Vi gjennomførte åtte brukerintervjuer og to interne intervjuer. Jeg stilte noen spørsmål, og så delte deltakerne skjerm. De viste meg hvordan de bestilte en kampanje, hva som fungerte bra, og hvor de måtte stoppe opp.</p>
+    <p>De 42 funnene dere ser her, kommer fra analysen før de to siste brukerintervjuene. Jeg delte dem opp i fem temaer. Så så jeg på hvem som bruker portalen, og hva de gjør fra de begynner å planlegge en kampanje til de skal vise resultatet.</p>
+  </section>
+  <section id="slide-3">
+    <p class="label">03–05 · Slide 3</p>
+    <h2>Tjenesten er god. Portalen er tungvint.</h2>
+    <p class="cue"><strong>Vis:</strong> Bli på hovedfunnet og anerkjenn Frantz-teamet før du går til eksemplene.</p>
+    <p class="speaker-label">Si</p>
+    <p>Det jeg vil si først, er at dere som jobber i Frantz fikk veldig mye skryt. Folk sa at dere er raske på ballen, og at de får god hjelp når de er usikre på hvem de skal nå.</p>
+    <p>Det var selve portalen de hadde flest innspill til. De fleste får jo gjort det de skal. De har lært seg en måte som fungerer. Så hvor enkelt er det egentlig å gjøre det? Det var det jeg hadde lyst til å se nærmere på.</p>
+  </section>
+  <section id="slide-4">
+    <p class="label">05–10 · Slide 4</p>
+    <h2>Hvor det stopper opp, og hva som fungerer</h2>
+    <p class="cue"><strong>Vis:</strong> Bruk radene om dialog, bestilling og rapport. De andre radene ligger der hvis noen vil spørre mer. Gå til Hjem i prototypen herfra. Slide 5 og 6 er klare hvis noen spør om rollene eller kundereisen.</p>
+    <p class="speaker-label">Si</p>
+    <p>Hvis vi tar dialogen først: Når du har fire oppdrag gående samtidig, og hvert svar kommer som en ny e-post, må du finne ut hvilken kampanje det gjelder. Det var en av grunnene til at jeg ville samle mer av oppfølgingen på selve kampanjen.</p>
+    <p>Jeg lurte mye på hvorfor så mange brukte Tailored. Etter intervjuene skjønte jeg det bedre. Flere visste allerede hvilket budsjett og hvilke kanaler de ville ha. I Tailored kunne de bare skrive det inn, legge ved annonsene de hadde, og så håndterte dere resten. Det hadde jeg lyst til å ta med videre.</p>
+    <p>Og på rapporten var det et spørsmål som jeg syntes var veldig godt: Hva skal jeg sammenligne disse tallene med? Det fungerer bra at rådgiveren kan dele en lenke med kunden. Jeg ville også gjøre det lettere å forklare hva tallene betyr.</p>
+    <p>Har dere noen spørsmål så langt? Hvis ikke, tenker jeg at vi går rett inn i designet. Jeg viser først hvordan det ser ut for en som allerede bruker Frantz.</p>
+    <details class="backup">
+      <summary>Hvis noen spør om målretting</summary>
+      <p>Da brukerne prøvde å finne en kategori for CFO eller barne- og ungdomsarbeider, var det vanskelig å finne et treff som passet. Frantz sitter med mye av den kunnskapen. Hvor mye skal brukeren velge selv, og hvor kan Frantz hjelpe?</p>
+    </details>
+  </section>
+  <section id="slide-5" data-reserve>
+    <p class="label">Slide 5 · Reserve</p>
+    <h2>Tre kunderoller, med ulike mål og ulik måte å bestille på</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på de tre rollene. Bruk ett eksempel fra hver kolonne.</p>
+    <p class="speaker-label">Si</p>
+    <p>Det de har felles, er at de vil få inn relevante søkere. Det som er litt forskjellig, er hva de har klart før de kommer inn. Et byrå kan ha ferdige annonser og en plan kunden allerede har godkjent. En integrasjonspartner har kanskje faste pakker i sitt eget system. En HR-rådgiver kan trenge et tilbud som lederen må si ja til først. Derfor hadde jeg lyst til å gi dem flere måter å starte på.</p>
+  </section>
+  <section id="slide-6" data-reserve>
+    <p class="label">Slide 6 · Reserve</p>
+    <h2>Hva brukerne prøver å få til i hver fase</h2>
+    <p class="cue"><strong>Vis:</strong> Følg kundereisen fra plan og bestilling til rapport. Pek på ett sted der oppgaven går mellom kunden og Frantz.</p>
+    <p class="speaker-label">Si</p>
+    <p>Vanligvis begynner de med plan og godkjenning. Hvilken kampanje skal vi kjøre, hva skal den koste, og hvem må si ja? Så kommer selve bestillingen, og etterpå kan det bli noen runder med annonser og landingsside. Når kampanjen går, skal de følge med. Til slutt skal de vise kunden hva de fikk ut av den. Det var særlig rundt bestilling og oppfølging jeg ville gjøre det lettere å komme videre.</p>
+  </section>
+
+  <header class="part-heading" id="prototype"><p class="label">Del 2</p><h2>Prototypen, side for side</h2></header>
+  <section id="hjem">
+    <p class="label">10–12 min</p>
+    <h2>Hjem · eksisterende kunde</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på «Ny kampanje», pågående kampanjer og oppgaver som venter. Åpne varsler og vis hvor en oppgave tar deg videre. <a href="https://frantz-design-system.vercel.app/portal/dashboard.html?bruker=eksisterende&amp;demo=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Så her er vi på Hjem for en eksisterende bruker. Øverst har jeg lagt «Ny kampanje», så den er lett å finne. Under ser du hvilke kampanjer som er i gang, hvor lenge de går, og hvilke oppgaver som venter på deg.</p>
+    <p>På høyre side kan du fortsette der du slapp sist, eller gå rett til det Frantz trenger fra deg. For eksempel kan det ligge en annonse du skal se over. Jeg kan vise hvor den tar meg.</p>
+    <p>Her oppe viser vi også klikk på «Søk» per dag. Det er antall ganger noen trykker på knappen. Hvor mange som faktisk sender inn en søknad, får vi ikke ut av det tallet.</p>
+  </section>
+  <section id="hjem-ny">
+    <p class="label">12–13 min</p>
+    <h2>Hjem · ny kunde</h2>
+    <p class="cue"><strong>Vis:</strong> Bruk «Bytt» i demovisningen. Vis hvor en ny kunde starter, og bytt tilbake til eksisterende kunde før du fortsetter. <a href="https://frantz-design-system.vercel.app/portal/dashboard.html?bruker=ny&amp;demo=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Sånn ser det ut når du er ny. Da har du ingen kampanjer her ennå, så hovedfokuset er å lage den første. Du får litt informasjon om hva en kampanje er og hvordan bestillingen fungerer. Du kan også prøve tilbudskalkulatoren først hvis du vil se hva du kan få for et budsjett.</p>
+  </section>
+  <section id="kampanjer">
+    <p class="label">13–17 min</p>
+    <h2>Kampanjer · tavle, liste og arkiv</h2>
+    <p class="cue"><strong>Vis:</strong> Vis tavlen og et kort med en kundeoppgave. Bytt til liste. Søk på en stilling eller et referansenummer fra lista. Pek på filteret, «Mine kampanjer», en kladd og arkivet. <a href="https://frantz-design-system.vercel.app/portal/campaigns.html?bruker=eksisterende&amp;demo=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Her er oversikten over kampanjene. Man kan se dem som tavle eller liste. I tavlen er de delt inn etter status, så jeg kan se hvor hver kampanje ligger i prosessen. Her venter den på at jeg skal godkjenne annonsene. Det kan jeg se på den røde kanten og på oppgaven som står på kortet.</p>
+    <p>Hvis jeg vet hvilken kampanje jeg leter etter, kan jeg søke på stillingen, arbeidsgiveren eller mitt eget oppdragsnummer. Og hvis jeg bytter til liste, kan jeg se mer på én gang, for eksempel hvor mange dager som er igjen. Jeg kan også filtrere på kunde hvis jeg bestiller for flere.</p>
+  </section>
+  <section id="bestilling">
+    <p class="label">17–25 min</p>
+    <h2>Ny kampanje</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på stilling fra Connect, lenke, fritekst og vedlegg. Kjør «Lenke og tekst» og gå til «Se over kampanjen». Vis kladd, rediger målgruppe, budsjett og kanaler, og pek på periode, pakker, materiell, tillegg og fakturamottaker. Velg én materiellvei live. Avslutt med «Send planen til godkjenning». <a href="https://frantz-design-system.vercel.app/portal/ny-kampanje.html?bruker=eksisterende&amp;demo=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Så hvis jeg vil lage en ny kampanje, kan jeg starte med det jeg har. Det kan være en stilling fra rekrutteringssystemet, en lenke, en tekst jeg har skrevet eller et vedlegg. Jeg viser med lenke og tekst her. La oss si at kunden allerede har bestemt budsjettet og vil ha Meta. Da kan jeg skrive det inn med én gang.</p>
+    <p>Når jeg går videre, får jeg et forslag. Her kan jeg se hva som er hentet inn, og rette det hvis noe er feil. Hvis kunden har en fast pakke, kan jeg velge den. Jeg kan også velge budsjett, kanaler og periode selv.</p>
+    <p>Så kommer materiellet. Har jeg en ferdig annonse, kan jeg laste den opp. Jeg kan også lage den her med et bilde fra mediebiblioteket, eller be Frantz om hjelp. Hvis annonsen kommer senere, kan jeg fortsatt bestille. Her ser jeg også hvem som skal få fakturaen. Hvis kunden skal godkjenne prisen og planen først, kan jeg sende den videre herfra.</p>
+  </section>
+  <section id="oppfolging">
+    <p class="label">25–27 min</p>
+    <h2>Godkjenning · mottakerens side</h2>
+    <p class="cue"><strong>Vis:</strong> Opprett en fiktiv forespørsel fra «Ny kampanje» først. Åpne mottakervisningen i samme nettleser. Pek på budsjett og kanaler, vis bekreftelsen og gå tilbake til bestillingen. Du kan også åpne samme visning fra Tromsø etter at du har opprettet en korrekturforespørsel. <a href="https://frantz-design-system.vercel.app/portal/godkjenning.html?request=siste&amp;email=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Nå ser vi siden som åpnes hos den som skal godkjenne. De kan sjekke budsjettet og kanalene før de sier ja. Når de har godkjent planen, kan jeg gå tilbake til kampanjen og bestille. Det var en situasjon flere beskrev: De trenger å få et ja fra noen andre før de kan gå videre.</p>
+  </section>
+  <section id="bestilt">
+    <p class="label">27–29 min</p>
+    <h2>Bestilt · Barnehagelærer Drammen</h2>
+    <p class="cue"><strong>Vis:</strong> Vis at bestillingen er mottatt, hva Frantz venter på og hvor brukeren legger til materiell. <a href="https://frantz-design-system.vercel.app/portal/kampanje-bestilt.html?id=129074" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Når kampanjen er bestilt, kommer jeg til denne siden. Her ser jeg hva jeg har bestilt, og hva som skal skje videre. På Drammen-eksemplet mangler annonsene. Da ser jeg hvor jeg kan legge til materiellet. Kampanjenummer og andre detaljer ligger også her når jeg trenger dem.</p>
+  </section>
+  <section id="korrektur">
+    <p class="label">29–31 min</p>
+    <h2>Under arbeid · Helsefagarbeider Tromsø</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne Annonsene. Pek på «Send videre til godkjenning», muligheten til å be om endringer og hvor endelig klarsignal gis. Gå så til «Se annonsen». <a href="https://frantz-design-system.vercel.app/portal/kampanje-under-arbeid.html?id=129072" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Her er en annen kampanje der Frantz har laget annonsen. Nå er det min tur til å se over den. Hvis kunden skal godkjenne først, kan jeg sende den videre herfra. Når den er sett over, gir den som eier kampanjen det endelige klarsignalet til Frantz.</p>
+  </section>
+  <section id="annonse">
+    <p class="label">31–32 min</p>
+    <h2>Se annonsen · forhåndsvisning</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne fra Tromsø-kampanjen med «Se annonsen». Vis annonsen i større format, og gå tilbake. <a href="https://frantz-design-system.vercel.app/portal/annonse.html?navn=N%C3%A6r+folk%2C+hver+dag&amp;kanal=Meta&amp;type=Video&amp;id=129072&amp;utkast=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Her kan jeg åpne selve annonsen. Da ser jeg hvordan teksten, bildet eller videoen ser ut før jeg godkjenner. Jeg kan gå tilbake til kampanjen og be om en endring hvis det er noe som må rettes.</p>
+  </section>
+  <section id="aktiv">
+    <p class="label">32–35 min</p>
+    <h2>Aktiv · Sykepleier Oslo</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne Innsikt. Vis trakten og én kanal i detalj. Pek på kampanjelenkene og åpne Interessenter. Vis bekreftelsen for å åpne lista med demodata. <a href="https://frantz-design-system.vercel.app/portal/campaign.html?id=129041" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Hvis jeg går inn på en aktiv kampanje, ser jeg litt mer om hvordan den går. Jeg kan se trakten her og åpne en kanal for å få mer detaljer. Noen ville gjerne se hvilke aviser eller nettsteder annonsen hadde vært vist på. Her har jeg vist hvordan vi kan legge det fram hvis de tallene er tilgjengelige.</p>
+    <p>Lenkene som folk ellers må finne igjen, ligger også på kampanjen. Hvis jeg skal åpne interessentlisten, får jeg først opp en bekreftelse på hvordan opplysningene skal brukes.</p>
+  </section>
+  <section id="landingsside">
+    <p class="label">35–36 min</p>
+    <h2>Rediger kampanjesiden</h2>
+    <p class="cue"><strong>Vis:</strong> Vis tekst, bilde og forhåndsvisning. Pek på hvor en endring sendes til Frantz. <a href="https://frantz-design-system.vercel.app/portal/landingsside.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Hvis det er tekst eller bilde på landingssiden som må endres, kan jeg gå inn her og se hvordan det blir. Så kan jeg sende endringen til Frantz fra samme sted.</p>
+  </section>
+  <section id="rapport">
+    <p class="label">36–38 min</p>
+    <h2>Avsluttet · rapport for Sykepleier Bodø</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på en sammenligning, trakten og kanalene. Finn delingslenken i «Kampanjeoversikt». <a href="https://frantz-design-system.vercel.app/portal/rapport.html?id=128984" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Når jeg går inn på en avsluttet kampanje, får jeg rapporten for hele perioden. Dette er det spørsmålet vi så i intervjuene: Er dette et bra resultat? Her har jeg vist én måte å svare på, ved å sammenligne med en av deres egne tidligere kampanjer.</p>
+    <p>Så kan jeg gå ned til kanalene hvis jeg vil se litt mer. Tallene er eksempler. Trykk på «Søk» sier hvor mange klikk knappen fikk. Hvor mange som faktisk søkte, er et eget spørsmål.</p>
+  </section>
+  <section id="delt-rapport">
+    <p class="label">38–39 min</p>
+    <h2>Delt rapport · slik kunden ser den</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne forhåndsvisningen av den delte Bodø-rapporten. Vis hvilken informasjon mottakeren får. <a href="https://frantz-design-system.vercel.app/portal/delt-rapport.html?kampanje=128984&amp;forhandsvis=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Det med å dele rapporten var noe flere ville beholde. Sånn ser den ut for kunden når jeg sender lenken. De kan se resultatene uten å logge inn. Listen over interessenter ligger inne på kampanjen.</p>
+  </section>
+  <section id="resten">
+    <p class="label">39–41 min</p>
+    <h2>Stillinger · Connect</h2>
+    <p class="cue"><strong>Vis:</strong> Finn en stilling og pek på «Bestill». Vis hvordan den følger med inn i Ny kampanje. <a href="https://frantz-design-system.vercel.app/portal/connect.html?bruker=eksisterende&amp;demo=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Det vi kalte Connect, har jeg kalt «Stillinger» her. Det er stillingene som kommer inn fra rekrutteringssystemet. Jeg kan se dem som ennå ikke har en kampanje, og fortsette på en kladd hvis jeg allerede har begynt. Hvis jeg starter herfra, følger stillingsinformasjonen med inn i bestillingen.</p>
+  </section>
+  <section id="kalkulator">
+    <p class="label">41–43 min</p>
+    <h2>Tilbudskalkulator</h2>
+    <p class="cue"><strong>Vis:</strong> Velg stilling og sted. Vis hva som skjer når budsjettet endres. Pek på «Lagre søk», «Del søk» og «Opprett kampanje». <a href="https://frantz-design-system.vercel.app/portal/kalkulator.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Tilbudskalkulatoren er for den samtalen du har før kunden har bestemt seg. Hva kan vi for eksempel få for budsjettet vi har? Her kan jeg velge stilling og sted, og se hvordan beregningen endrer seg når jeg justerer budsjettet.</p>
+    <p>Det dere ser her, er et eksempel på visninger, klikk og hvor mange som kan trykke på «Søk». Jeg kan lagre eller dele det hvis kunden vil se på det, eller gå videre til en bestilling.</p>
+  </section>
+  <section id="pakker">
+    <p class="label">43–44 min</p>
+    <h2>Lagrede pakker</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne én pakke og vis hvilke kanaler og hvilket budsjett som kan gjenbrukes i Ny kampanje. <a href="https://frantz-design-system.vercel.app/portal/mine-pakker.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Det med pakker er egentlig ganske enkelt. Hvis jeg ofte bestiller de samme kanalene med samme budsjett, kan jeg lagre det én gang og velge pakken på neste kampanje. Da slipper jeg å legge inn det samme oppsettet hver gang.</p>
+  </section>
+  <section id="medier">
+    <p class="label">44–45 min</p>
+    <h2>Mediebibliotek</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne ett bilde i biblioteket og vis hvor en ny fil kan legges til. <a href="https://frantz-design-system.vercel.app/portal/mediebibliotek.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Mediebiblioteket er ganske likt det dere har i dag. Når jeg åpner en fil, kan jeg se litt mer om den. Og hvis jeg skal lage en annonse senere, kan jeg velge et bilde som allerede ligger her.</p>
+  </section>
+  <section id="firma">
+    <p class="label">45–46 min</p>
+    <h2>Firmainnstillinger</h2>
+    <p class="cue"><strong>Vis:</strong> Vis fanene Brukere, Fakturamottakere og Merkevare. Gå videre til Sporingskode. <a href="https://frantz-design-system.vercel.app/portal/innstillinger.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Her ligger ting som gjelder firmaet. Hvem har tilgang, hvem skal ha fakturaen, og hvilke merkevarefiler kan de bruke? Hvis en kommune har flere avdelinger som skal få faktura, kan de velge riktig mottaker i bestillingen.</p>
+  </section>
+  <section id="sporing">
+    <p class="label">46–47 min</p>
+    <h2>Firmainnstillinger · Sporingskode</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på koden, hvor den skal legges inn og hvordan man kan sjekke at den virker. <a href="https://frantz-design-system.vercel.app/portal/innstillinger.html#sporingskode" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Sporingskoden har jeg lagt her sammen med en kort forklaring. Hvis stillingssiden ligger et annet sted, kan de se hvor koden skal legges inn og sjekke at den virker. Det er den som gjør at Frantz kan få tall for besøk og klikk på «Søk» fra stillingssiden.</p>
+  </section>
+  <section id="profil">
+    <p class="label">47–48 min</p>
+    <h2>Min profil</h2>
+    <p class="cue"><strong>Vis:</strong> Pek på kontaktinformasjon og innstillingene for varsler. <a href="https://frantz-design-system.vercel.app/portal/min-profil.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Og på Min profil ligger det som gjelder deg selv. Her kan du endre kontaktinformasjon og velge hvilke varsler du vil få.</p>
+  </section>
+  <section id="innlogging">
+    <p class="label">48–49 min</p>
+    <h2>Innlogging</h2>
+    <p class="cue"><strong>Vis:</strong> Vis hvordan kunden kommer inn. Åpne «Glemt passord». <a href="https://frantz-design-system.vercel.app/portal/login.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Jeg kan også vise inngangen til portalen helt kort. Her logger kunden inn. Hvis de har glemt passordet, kan de gå videre herfra.</p>
+  </section>
+  <section id="glemt-passord">
+    <p class="label">49 min</p>
+    <h2>Glemt passord</h2>
+    <p class="cue"><strong>Vis:</strong> Vis e-postfeltet. Bruk demokontoen og følg «Se e-posten». <a href="https://frantz-design-system.vercel.app/portal/glemt-passord.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Her skriver kunden inn e-postadressen sin. I prototypen kan jeg vise neste steg med «Se e-posten».</p>
+  </section>
+  <section id="nytt-passord">
+    <p class="label">49–50 min</p>
+    <h2>Nytt passord</h2>
+    <p class="cue"><strong>Vis:</strong> Vis siden som åpnes fra e-poststeget, og gå videre til spørsmål og overlevering. <a href="https://frantz-design-system.vercel.app/portal/nytt-passord.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Det er denne siden de kommer til fra e-posten. Her setter de et nytt passord og kan gå tilbake til innloggingen.</p>
+  </section>
+  <section id="assistent" data-reserve>
+    <p class="label">Reserve</p>
+    <h2>Frantz-assistenten</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne bare hvis noen spør om konseptet. Pek på hvordan en samtale kan starte en kladd. <a href="https://frantz-design-system.vercel.app/portal/assistent.html?bruker=eksisterende&amp;demo=1" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Dette er en egen skisse. Tanken var å se om en samtale kunne hjelpe deg med å fylle ut starten på en bestilling. Da får du en kladd du kan gå videre med.</p>
+  </section>
+  <section id="radgiver" data-reserve>
+    <p class="label">Reserve</p>
+    <h2>Frantz-rådgiverens innboks</h2>
+    <p class="cue"><strong>Vis:</strong> Åpne bare hvis noen spør om rådgiversiden. Pek på én sak og oversikten over neste oppgave. <a href="https://frantz-design-system.vercel.app/portal/admin-innboks.html" target="_blank" rel="noopener">Åpne siden ↗</a></p>
+    <p class="speaker-label">Si</p>
+    <p>Hvis vi ser på det fra Frantz sin side, kunne en rådgiver fått inn spørsmål og endringer her. Det er en skisse av hvordan en sak og neste oppgave kan se ut for den som skal følge den opp.</p>
+  </section>
+
+  <section id="designsystem">
+    <p class="label">50–52 min · Overlevering</p>
+    <h2>Designsystemet</h2>
+    <p class="cue"><strong>Vis:</strong> Velg «Designsystem» i fremvisningen. Pek på farger, typografi og ikoner i <a href="https://frantz-design-system.vercel.app/style-guide.html" target="_blank" rel="noopener">Stilguiden</a>. Åpne én komponent i <a href="https://frantz-design-system.vercel.app/component-library.html" target="_blank" rel="noopener">Komponentbiblioteket</a>. Vis hvor de finner «Kom i gang» og koblingen fra funn til løsning.</p>
+    <p class="speaker-label">Si</p>
+    <p>Før vi avslutter, kan jeg vise hva som følger med prototypen. I stilguiden ser dere farger, typografi og ikoner. I komponentbiblioteket kan dere se delene vi har brukt flere steder. Og under «Løsninger» kan dere gå fra et funn til stedet i prototypen der vi har prøvd å løse det.</p>
+  </section>
+  <section id="overlevering">
+    <p class="label">52–60 · Spørsmål og overlevering</p>
+    <h2>Hva trenger dere for å gå videre?</h2>
+    <p>Det var det jeg hadde lyst til å vise dere. Vi har sett hvordan en kunde kan bestille, finne det som venter på dem og dele resultatet. Er det noe dere trenger at jeg forklarer før dere tar prototypen videre?</p>
+    <p>Jeg kan også peke på hvor dere finner innsikten, prototypen og designnotatene, hvis det er noe dere trenger i overleveringen.</p>
+    <p class="cue"><strong>Hvis brukertesting kommer opp:</strong> «Vi kan ta den etter at overleveringen er på plass. Jeg tenker det kan være nyttig å se om en bruker klarer å bestille og finne neste steg slik vi har lagt det opp.»</p>
+  </section>
+  <aside>
+    <h2>Før møtet</h2>
+    <ul>
+      <li>Åpne møteversjonen og <a href="https://frantz-design-system.vercel.app/portal-redesign.html">oversikten over prototypen</a> på forhånd. Bruk piltastene og F for fullskjerm i slidene. Del slidene og prototypen. Ha dette manuset på din egen skjerm.</li>
+      <li>Vis slide 1–4, og ha 5–6 klare i reserve. Gå rett til spørsmål og overlevering etter demoen.</li>
+      <li>Slide 2 i møteversjonen viser åtte brukerintervjuer og to interne. De 42 funnene kommer fra analysen før de to siste brukerintervjuene.</li>
+      <li>Hvis du ligger bak, vis resten av støttesidene i rolig tempo uten å fylle ut hvert felt. Behold rekkefølgen fra kampanjelista til delt rapport.</li>
+    </ul>
+  </aside>
+  <details>
+    <summary>Hvor i Jamie-gjennomgangen formuleringene kommer fra</summary>
+    <p>Øvingen «Redesign av kampanjeportalen», 1. desember 2026, er grunnlaget for den muntlige teksten. Rekkefølgen følger møteslidene og prototypen. Tidsmerkene under viser til gjennomgangen med Nicolas, 3. november 2026.</p>
+    <ul>
+      <li>05:24–13:55 · Din oppsummering av tjenesten, e-post, Tailored, målretting og rapporten.</li>
+      <li>14:52–18:22, 25:44–26:56, 31:59–32:42 og 44:15–45:06 · Hjem, fritt søk, kort i kolonner, hvem som har ballen og varsler.</li>
+      <li>1:09:46–1:15:46 · Ny kampanje, start med det du har, se over forslaget, materiell og plangodkjenning.</li>
+      <li>1:17:44–1:24:15 · Kampanjesidene, innsikt, interessenter, kalkulator, pakker og sporingskode.</li>
+      <li>1:27:31–1:27:59 · Godkjenning via e-post og hvorfor kampanjen skal samle det som går fram og tilbake.</li>
+    </ul>
+  </details>
+</main>
+<div class="live-view" id="live-view" role="main" aria-label="Frantz fremvisning" hidden>
+  <header>
+    <strong>Frantz</strong>
+    <nav aria-label="Vis i møtet">
+      <button type="button" id="live-slides" aria-pressed="true">Slides</button>
+      <button type="button" id="live-demo" aria-pressed="false">Prototypen</button>
+      <button type="button" id="live-design" aria-pressed="false">Designsystem</button>
+    </nav>
+  </header>
+  <iframe id="live-frame" title="Frantz presentasjon og prototype" allowfullscreen></iframe>
+</div>
+<div class="prompter" id="prompter" role="main" aria-label="Teleprompter" hidden>
+  <header class="prompter-toolbar" aria-label="Teleprompterinnstillinger">
+    <select id="prompter-jump" aria-label="Gå til slide eller side"></select>
+    <button type="button" id="prompter-smaller" aria-label="Mindre tekst">A−</button>
+    <button type="button" id="prompter-larger" aria-label="Større tekst">A+</button>
+    <a id="prompter-exit" href="frantz-manus-2026-12-01.html">Vanlig manus</a>
+    <p class="prompter-sync" id="prompter-sync" aria-live="polite" hidden>Venter på fremvisningen</p>
+  </header>
+  <div class="prompter-scroll" id="prompter-scroll" tabindex="0" aria-label="Det du skal si">
+    <div class="prompter-frame">
+      <p class="prompter-label" id="prompter-label"></p>
+      <h2 id="prompter-title"></h2>
+      <div class="prompter-content">
+        <div class="prompter-words" id="prompter-words"></div>
+        <details class="prompter-notes" id="prompter-notes" open>
+          <summary>Klikk og notater</summary>
+          <div id="prompter-cues"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <footer class="prompter-controls">
+    <button type="button" id="prompter-prev">← Forrige</button>
+    <span class="prompter-position" id="prompter-position" aria-live="polite"></span>
+    <button type="button" class="next" id="prompter-next">Neste →</button>
+  </footer>
+</div>
+<script>
+  const viewMode = new URLSearchParams(location.search).get('vis');
+  const meetingLocal = ['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8767';
+  const sync = meetingLocal && 'BroadcastChannel' in window && ['prompter', 'fremvisning'].includes(viewMode)
+    ? new BroadcastChannel('frantz-presentasjon-2026-12-01')
+    : null;
+
+  if (meetingLocal) {
+    document.getElementById('original-slides').href = 'http://' + location.hostname + ':8768/kort-oppsummering.html#1';
+    for (const link of document.querySelectorAll('a[href^="https://frantz-design-system.vercel.app/"]')) {
+      const url = new URL(link.href);
+      link.href = location.origin + url.pathname + url.search + url.hash;
+    }
+  }
+
+  function startLiveView() {
+    const manuscript = document.querySelector('body > main');
+    const frame = document.getElementById('live-frame');
+    const controls = new Map([
+      ['slides', document.getElementById('live-slides')],
+      ['demo', document.getElementById('live-demo')],
+      ['design', document.getElementById('live-design')],
+    ]);
+    const deck = 'frantz-kort-oppsummering-mote-2026-12-01.html';
+    const demoHome = 'portal/dashboard.html?bruker=eksisterende&demo=1';
+    const designPages = new Set(['/style-guide.html', '/component-library.html', '/kom-i-gang.html', '/portal-redesign.html', '/losninger.html']);
+    const portalSteps = new Map();
+    const slideSteps = ['innsikt', 'slide-2', 'slide-3', 'slide-4', 'slide-5', 'slide-6'];
+    let currentStep;
+    let lastSlide = 1;
+    let lastDemo = demoHome;
+    let lastDesign = 'style-guide.html';
+    let currentView = 'slides';
+    let observer;
+
+    for (const step of manuscript.querySelectorAll('section[id]')) {
+      const link = step.querySelector('.cue a');
+      if (link && link.origin === location.origin && link.pathname.startsWith('/portal/')) {
+        if (!portalSteps.has(link.pathname)) portalSteps.set(link.pathname, step.id);
+      }
+    }
+    portalSteps.set('/portal/epost-visning.html', 'oppfolging');
+
+    function publish(step) {
+      if (!step || step === currentStep) return;
+      currentStep = step;
+      sync?.postMessage({ type: 'position', step });
+    }
+
+    function selectView(view) {
+      currentView = view;
+      for (const [name, button] of controls) {
+        button.setAttribute('aria-pressed', String(name === view));
+      }
+    }
+
+    function attachFrame() {
+      observer?.disconnect();
+      const page = frame.contentDocument;
+      if (!page) return;
+      const win = frame.contentWindow;
+      function report() {
+        const url = new URL(win.location.href);
+        if (url.pathname.endsWith('/' + deck)) {
+          selectView('slides');
+          const counter = page.getElementById('counter');
+          const index = Number(counter?.textContent.split('/')[0]);
+          if (slideSteps[index - 1]) {
+            lastSlide = index;
+            publish(slideSteps[index - 1]);
+          }
+        } else if (url.pathname.startsWith('/portal/')) {
+          selectView('demo');
+          lastDemo = url.pathname + url.search + url.hash;
+          let step = portalSteps.get(url.pathname);
+          if (url.pathname.endsWith('/dashboard.html')) {
+            step = page.documentElement.dataset.bruker === 'ny' || url.searchParams.get('bruker') === 'ny'
+              ? 'hjem-ny' : 'hjem';
+          } else if (url.pathname.endsWith('/innstillinger.html') && url.hash === '#sporingskode') {
+            step = 'sporing';
+          }
+          publish(step);
+        } else if (designPages.has(url.pathname)) {
+          selectView('design');
+          lastDesign = url.pathname + url.search + url.hash;
+          publish('designsystem');
+        }
+      }
+      const watch = page.getElementById('counter') || page.querySelector('[data-fane="sporingskode"]');
+      if (watch) {
+        observer = new MutationObserver(report);
+        observer.observe(watch, {
+          childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'],
+        });
+      }
+      win.addEventListener('hashchange', report);
+      page.addEventListener('click', event => {
+        const target = event.target.closest?.('a[target="_blank"]');
+        if (!target || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (target.origin === location.origin && target.pathname.startsWith('/portal/')) {
+          event.preventDefault();
+          win.location.assign(target.href);
+        }
+      });
+      report();
+      frame.focus();
+    }
+
+    function switchView(view) {
+      if (view === currentView) return;
+      selectView(view);
+      const destination = { slides: deck + '#' + lastSlide, demo: lastDemo, design: lastDesign };
+      frame.src = destination[view];
+    }
+
+    sync?.addEventListener('message', event => {
+      if (event.data?.type === 'where' && currentStep) sync.postMessage({ type: 'position', step: currentStep });
+    });
+    window.addEventListener('pagehide', () => sync?.postMessage({ type: 'closed' }));
+    for (const [view, button] of controls) button.addEventListener('click', () => switchView(view));
+    frame.addEventListener('load', attachFrame);
+    manuscript.hidden = true;
+    document.title = 'Frantz · Fremvisning';
+    document.body.classList.add('is-viewer');
+    document.getElementById('live-view').hidden = false;
+    frame.src = deck + '#1';
+  }
+
+  function startPrompter() {
+    const manuscript = document.querySelector('body > main');
+    const get = id => document.getElementById('prompter-' + id);
+    const steps = [...manuscript.querySelectorAll(':scope > section[id]')];
+    const standard = steps.filter(section => !section.hasAttribute('data-reserve'));
+    const jump = get('jump');
+    const words = get('words');
+    const cues = get('cues');
+    const notes = get('notes');
+    const previous = get('prev');
+    const next = get('next');
+    const scroll = get('scroll');
+    let active;
+
+    for (const step of steps) {
+      const heading = step.querySelector('h2').textContent;
+      const label = step.querySelector('.label').textContent;
+      const slide = label.match(/Slide \d+/)?.[0];
+      const name = (slide ? slide + ' · ' : '') + heading;
+      jump.add(new Option(step.hasAttribute('data-reserve') ? 'Reserve · ' + name : name, step.id));
+    }
+
+    function neighbour(direction) {
+      const currentIndex = steps.indexOf(active);
+      const range = direction < 0 ? steps.slice(0, currentIndex).reverse() : steps.slice(currentIndex + 1);
+      return range.find(step => !step.hasAttribute('data-reserve'));
+    }
+
+    function show(step) {
+      if (!step) return;
+      active = step;
+      jump.value = step.id;
+      get('title').textContent = step.querySelector('h2').textContent;
+      get('label').textContent = step.querySelector('.label').textContent;
+      const paragraphs = step.querySelectorAll(':scope > p:not(.label, .cue, .speaker-label)');
+      words.replaceChildren(...Array.from(paragraphs, paragraph => paragraph.cloneNode(true)));
+      const supporting = step.querySelectorAll(':scope > .cue, :scope > details');
+      cues.replaceChildren(...Array.from(supporting, item => item.cloneNode(true)));
+      notes.hidden = supporting.length === 0;
+      const position = standard.indexOf(step);
+      get('position').textContent = position === -1 ? 'Reserve' : (position + 1) + ' / ' + standard.length;
+      previous.disabled = !neighbour(-1);
+      next.disabled = !neighbour(1);
+      scroll.scrollTop = 0;
+      const plain = new URL(location.href);
+      plain.searchParams.delete('vis');
+      plain.hash = step.id;
+      get('exit').href = plain.href;
+      if (location.hash !== '#' + step.id) {
+        try { history.replaceState(null, '', '#' + step.id); }
+        catch { location.hash = step.id; }
+      }
+    }
+
+    function followAddress() {
+      const step = steps.find(section => '#' + section.id === location.hash) ?? standard[0];
+      if (step !== active) show(step);
+    }
+
+    function resizeText(offset) {
+      const current = parseFloat(getComputedStyle(words).fontSize);
+      words.style.setProperty('--reading-size', Math.min(68, Math.max(22, current + offset)) + 'px');
+    }
+
+    jump.addEventListener('change', () => show(steps.find(step => step.id === jump.value)));
+    previous.addEventListener('click', () => show(neighbour(-1)));
+    next.addEventListener('click', () => show(neighbour(1)));
+    get('smaller').addEventListener('click', () => resizeText(-4));
+    get('larger').addEventListener('click', () => resizeText(4));
+    if (sync) {
+      const status = get('sync');
+      status.hidden = false;
+      sync.addEventListener('message', event => {
+        if (event.data?.type === 'closed') {
+          status.textContent = 'Venter på fremvisningen';
+          return;
+        }
+        if (event.data?.type !== 'position') return;
+        const step = steps.find(section => section.id === event.data.step);
+        if (!step) return;
+        status.textContent = 'Følger fremvisningen';
+        if (step !== active) show(step);
+      });
+      sync.postMessage({ type: 'where' });
+    }
+    window.addEventListener('hashchange', followAddress);
+    document.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+          event.target.closest?.('select, input, textarea, [contenteditable]')) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(neighbour(event.key === 'ArrowLeft' ? -1 : 1));
+    });
+
+    manuscript.hidden = true;
+    document.title = 'Frantz · Privat teleprompter';
+    document.body.classList.add('is-prompter');
+    document.getElementById('prompter').hidden = false;
+    followAddress();
+  }
+
+  if (viewMode === 'prompter') startPrompter();
+  if (viewMode === 'fremvisning' && meetingLocal) startLiveView();
+</script>
+</body>
+</html>

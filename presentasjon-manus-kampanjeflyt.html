@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frantz — manus til gjennomgang av kampanjeflyten</title>
+  <style>
+    :root { color-scheme: light; --ink: #163c4b; --muted: #54636a; --line: #dce2e4; --paper: #fff; --ground: #f4f5f3; --accent: #f4b34f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--ground); font: 18px/1.65 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; padding: 64px 32px 96px; }
+    header { margin-bottom: 40px; }
+    .eyebrow { font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 12px 0 20px; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -.035em; }
+    h2 { margin: 0 0 20px; font-size: 25px; line-height: 1.3; letter-spacing: -.02em; }
+    p { margin: 0 0 18px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    .meta { color: var(--muted); font-size: 16px; }
+    .intro, .notes { padding: 24px; border-left: 4px solid var(--accent); background: var(--paper); }
+    nav { display: grid; gap: 10px; margin: 32px 0; font-size: 15px; }
+    section { margin: 0 0 24px; padding: 36px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 24px; }
+    .time { display: block; margin-bottom: 10px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .cue { margin-bottom: 24px; padding: 16px 18px; background: #edf2f3; border-radius: 8px; font-size: 15px; line-height: 1.55; }
+    .label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+    .note p:last-child, section > p:last-child, .intro p:last-child, .notes p:last-child { margin-bottom: 0; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 600px) { body { font-size: 17px; } main { padding: 32px 16px 64px; } section { padding: 24px 20px; } }
+    @media print { body { background: white; font-size: 11pt; } main { max-width: none; padding: 0; } nav { display: none; } section { border: 0; border-top: 1px solid #ccc; border-radius: 0; padding: 20px 0; break-inside: avoid; } .cue { background: #f2f2f2; } h1 { font-size: 30pt; } h2 { font-size: 17pt; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Presentasjonsmanus · 2. november 2026</div>
+    <h1>Fra ny kampanje til oppfølging og rapport</h1>
+    <p class="meta">Til Frantz og Whydentify · 22 minutter med klikk og korte stopp, deretter 3 minutter til spørsmål. Inntil 5 minutter i reserve.</p>
+  </header>
+  <div class="intro">
+    <p><strong>Slik brukes manuset:</strong> Teksten under «Si» er selve manuset. «Vis» er klikkene som hører til. Notatene er støtte til Sona og skal ikke leses høyt.</p>
+    <p>Vi følger kundens arbeid fra bestilling til oppfølging, og viser hvor Frantz kommer inn. Eksemplene i portalen er demonstrasjonsdata. Tidsplanen er en foreslått fordeling, ikke en målt fremføring.</p>
+  </div>
+  <nav aria-label="Deler i gjennomgangen">
+    <a href="#hjem">00–01 · Hva trenger kunden å følge opp?</a>
+    <a href="#bestilling">01–05 · Fra informasjon til en kampanjeoversikt</a>
+    <a href="#materiell">05–08 · Levere ferdige annonser, lage selv eller få hjelp</a>
+    <a href="#plan">08–11 · Godkjenning før bestilling</a>
+    <a href="#bestilt">11–13 · Hva skjer etter bestilling?</a>
+    <a href="#korrektur">13–16 · Se over annonsene og gi klarsignal</a>
+    <a href="#rapport">16–21 · Følge kampanjen og forstå resultatet</a>
+    <a href="#interessenter">21–22 · Fra interesse til oppfølging</a>
+    <a href="#sporsmal">22–25 · Det jeg trenger tilbakemelding på</a>
+  </nav>
+
+  <section id="hjem">
+    <span class="time">00–01 minutter</span>
+    <h2>1. Hva trenger kunden å følge opp?</h2>
+    <div class="cue"><span class="label">Vis</span>Hjem → kampanjene → «Venter på dere» → avsluttede kampanjer. Pek også på «Ny kampanje», varsler og kontomenyen.</div>
+    <span class="label">Si</span>
+    <p>Jeg hadde lyst til å ta dere gjennom portalen slik en rådgiver kan bruke den for en kunde. Jeg legger mest vekt på selve bestillingen og hva kunden møter på kampanjesidene etterpå.</p>
+    <p>Dette er et forslag til hvordan flyten kan fungere. Tallene og kampanjene vi ser her, er eksempler.</p>
+    <p>På forsiden hadde jeg tenkt at dere raskt skal kunne se hva som pågår, og hva dere må gjøre noe med. Øverst ligger en kort oppsummering. Under ser dere kampanjene og hvilken status de har.</p>
+    <p>«Venter på dere» samler oppgavene: se over annonser, legge til materiell eller fortsette en kladd. Så dere slipper å åpne hver kampanje for å finne ut hva som mangler. De avsluttede kampanjene har en egen oppsummering, med vei inn til rapporten.</p>
+    <p>«Ny kampanje» ligger tilgjengelig i toppen. Hvis det er første gang kunden bruker portalen, viser forsiden heller hvordan de kommer i gang, i stedet for tomme tabeller.</p>
+  </section>
+
+
+
+  <section id="bestilling">
+    <span class="time">01–05 minutter</span>
+    <h2>2. Fra informasjon til en kampanjeoversikt</h2>
+    <div class="cue"><span class="label">Vis</span>Ny kampanje → demoen «Lenke og tekst» → «Fyll ut skjemaet» → oversikten. Åpne «Endre stillingen» og «Endre kampanjen». Vis kanalvalg, budsjett, periode og lagret pakke.</div>
+    <span class="label">Si</span>
+    <p>Her har jeg prøvd å ta utgangspunkt i informasjonen dere allerede har. Dere kan hente en stilling, lime inn en annonselenke eller skrive inn tekst. Hvis dere har et ferdig manus med budsjett og kanaler, kan dere bruke det som grunnlag.</p>
+    <p>Tanken er at informasjonen blir plassert på riktig sted, så dere slipper å skrive alt en gang til. I prototypen bruker vi eksempler for å vise hvordan dette kan fungere.</p>
+    <p>Etterpå kommer dere til én oversikt. Her ser dere hva som er fylt ut om stillingen, kampanjen og materiellet. Jeg har samlet det her, så dere kan kontrollere forslaget og bare åpne det dere trenger å endre.</p>
+    <p>Hvis arbeidsstedet er feil, trykker dere «Endre» ved stillingen. Dere kan også legge til flere steder. Under «Kampanjen» velger dere budsjett, kanaler og periode.</p>
+    <p>Hvis dere bruker de samme oppsettene ofte, kan dere velge en lagret pakke. Da fylles budsjett og kanaler ut. Perioden velges for den enkelte kampanjen, siden den kan variere fra stilling til stilling.</p>
+    <p>Tilleggsprodukter velger dere selv, og prisen vises før bestilling. Et betalt tillegg blir ikke bestilt bare fordi det står nevnt i teksten. Fakturamottaker velges fra de som er registrert på firmaet.</p>
+    <p>Endringene lagres underveis. Hvis kunden må avklare noe, kan dere gå ut og fortsette med kladden senere. Før dere bestiller, må dere ha valgt budsjett og kanaler. Materiellet kan komme etterpå.</p>
+    <div class="note">Bruk dagens samlede oversikt i demonstrasjonen. Gjennomgangen fra oktober viste en eldre flyt med flere steg. Ikke omtale forhåndsutfyllingen som en ferdig AI-integrasjon.</div>
+  </section>
+
+  <section id="materiell">
+    <span class="time">05–08 minutter</span>
+    <h2>3. Levere ferdige annonser, lage selv eller få hjelp</h2>
+    <div class="cue"><span class="label">Vis</span>«Endre materiell og filer» → «Jeg har ferdige annonser» → «Lag annonsen selv» → «Bestill design fra Frantz». Vis forhåndsvisning og valg av avsender. Lukk uten å lagre forsøksendringer.</div>
+    <span class="label">Si</span>
+    <p>Her har jeg samlet tre måter å levere annonser på. Hvis kunden allerede lager materiellet i egne verktøy, kan de velge det første alternativet og laste opp de ferdige annonsene.</p>
+    <p>Dere skal altså kunne fortsette å lage dem slik dere gjør i dag. Her ser dere også hvilken avsender som er valgt. For dere er det viktig å kontrollere at det er riktig kunde som står bak annonsen.</p>
+    <p>Hvis dere heller vil lage annonsen her, kan dere velge bilde, tekst og logo, og se en forhåndsvisning for kanalene som er valgt. Bilder kan hentes fra mediebiblioteket.</p>
+    <p>Det tredje valget er å be Frantz lage designet. Da kan dere legge ved grunnlag og skrive hva dere ønsker. Designkostnaden kommer i tillegg til kampanjebudsjettet, og estimatet skal avklares før arbeidet starter.</p>
+    <p>Dere trenger heller ikke ha alle filene klare for å bestille. Men annonsene må være klare og godkjent før de publiseres. Så det er forskjell på å sende inn bestillingen og å starte annonseringen.</p>
+    <div class="note">Opplastinger har en grense på 10 MB per fil. Prototypen viser design fra kr 2 180 per time; bekreft aktuell pris med Frantz før et kundeløfte. Avsenderfeltet alene dokumenterer ikke tilgang til en kundes Meta-side.</div>
+  </section>
+
+  <section id="plan">
+    <span class="time">08–11 minutter</span>
+    <h2>4. Godkjenning før bestilling</h2>
+    <div class="cue"><span class="label">Vis</span>«Send planen til godkjenning» → mottakerfeltene. Bruk en tydelig fiktiv demomottaker ved testing → «Se e-posten» → mottakerens side → vis «Godkjenn» og «Be om endring».</div>
+    <span class="label">Si</span>
+    <p>Hvis kunden eller en leder må se planen først, kan dere sende den til godkjenning her. Det er valgfritt. Hvis dere allerede har avklart alt, kan dere gå videre med bestillingen.</p>
+    <p>Dere legger inn mottakerens navn og e-postadresse, og kan skrive en kort melding. Mottakeren får en egen side uten å måtte logge inn i portalen.</p>
+    <p>På denne siden er det planen de skal ta stilling til: budsjett, kanaler og periode. Annonseutkast kan vises som informasjon, men det er en egen runde hvis selve annonsene skal godkjennes.</p>
+    <p>Kunden kan godkjenne eller skrive hva som må endres. Dere ser svaret tilbake i portalen. Hvis dere endrer planen etterpå, må den nye versjonen sendes til godkjenning på nytt.</p>
+    <p>Jeg hadde tenkt at dette kan samle det en kunde eller leder skal se på, i stedet for at bestilleren må lage en egen oppsummering hver gang. Men en godkjent plan bestiller ikke kampanjen automatisk. Det gjør dere som et eget valg etterpå.</p>
+    <div class="note">E-post og deling er simulert i prototypen. Test mottakersiden i samme nettleser. Ikke si at en ekte e-post er sendt, eller at demonstrasjonslenken virker på kundens maskin. Produksjonsløsningen må håndtere lagring, utsending og sikker tilgang.</div>
+  </section>
+
+  <section id="bestilt">
+    <span class="time">11–13 minutter</span>
+    <h2>5. Hva skjer etter bestilling?</h2>
+    <div class="cue"><span class="label">Vis</span>Kampanjer → «Barnehagelærer Drammen», status Bestilt → melding om manglende annonser → «Endre materiell og filer». Vis Kampanjeoversikt og sporingskode.</div>
+    <span class="label">Si</span>
+    <p>Når kampanjen er bestilt, kommer dere til en side som viser hva som skjer videre. Her har Frantz mottatt bestillingen, men kampanjen er ikke aktiv ennå.</p>
+    <p>I dette eksempelet mangler annonsene. Derfor er det tydelig hva dere må gjøre: laste opp materiell eller be Frantz lage det. Dere kan gå inn og endre materiellet uten å starte en ny bestilling.</p>
+    <p>Opplysningene fra den opprinnelige bestillingen er bevart, så dere kan skille mellom det som ble bestilt og det som er oppdatert senere.</p>
+    <p>I «Kampanjeoversikt» finner dere de praktiske opplysningene og lenkene. Sporingskoden er tilgjengelig her også, med en forklaring på hvor den skal legges inn. Hvis dere bruker en egen stillingsside, må målingen være satt opp for at rapporten skal få tall derfra.</p>
+    <div class="note">Ikke lov en bestemt oppstartstid. Frantz avklarer oppstart og arbeidet videre. Kontakt med rådgiver åpner et e-postutkast; portalen sender ikke meldingen.</div>
+  </section>
+
+  <section id="korrektur">
+    <span class="time">13–16 minutter</span>
+    <h2>6. Se over annonsene og gi klarsignal</h2>
+    <div class="cue"><span class="label">Vis</span>Kampanjer → «Helsefagarbeider Tromsø», Under arbeid → Annonser → «Send videre til godkjenning». Vis mottakersiden, endringsønske og forskjellen fra «Godkjenn annonsene».</div>
+    <span class="label">Si</span>
+    <p>Her er en kampanje som er under arbeid, og annonsene er klare til gjennomgang. Derfor åpner siden på annonsene, så dere kommer rett til det som trenger oppfølging.</p>
+    <p>Hvis dere kan godkjenne selv, gjør dere det her. Hvis sluttkunden må se dem først, kan dere sende dem videre fra samme sted. Kunden ser annonsene samlet og kan si hvilken annonse som trenger en endring.</p>
+    <p>Det er et viktig skille her: kunden kan godkjenne materiellet, men det betyr ikke at de publiserer kampanjen. I denne flyten er det den som følger opp kampanjen i portalen som gir Frantz det siste klarsignalet.</p>
+    <p>Hvis dere vil be Frantz om en endring, åpner handlingen et e-postutkast med kampanjen som referanse. Da er det lettere å se hvilken sak henvendelsen gjelder.</p>
+    <p>Hvis annonsene allerede er godkjent hos dere før bestilling, må vi passe på at denne flyten ikke legger til en unødvendig runde. Det er noe jeg gjerne vil høre hvordan dere tenker om.</p>
+    <div class="note">Ekstern vurdering og klarsignal til Frantz er separate handlinger i dagens prototype. Hvem som skal gi siste klarsignal, og når en ekstra runde faktisk trengs, må avklares med Frantz og Whydentify. Endret materiell krever ny gjennomgang.</div>
+  </section>
+
+  <section id="rapport">
+    <span class="time">16–21 minutter</span>
+    <h2>7. Følge kampanjen og forstå resultatet</h2>
+    <div class="cue"><span class="label">Vis</span>Kampanjer → søk og filter, Mine/Alle → «Sykepleier Oslo», Aktiv. Vis Innsikt, forklaringer, dag for dag, kanalene og Annonser. Vis Kampanje og kampanjeforløpet. Åpne deretter «Sykepleier Bodø», Avsluttet → rapportlenken i Kampanjeoversikt → delt rapport og utskrift/PDF.</div>
+    <span class="label">Si</span>
+    <p>Når kampanjen er aktiv, blir resultatene viktigst. Dere finner kampanjen gjennom søk og filter. Dere kan se egne kampanjer, eller alle på firmaet hvis dere skal følge opp for en kollega.</p>
+    <p>Her åpner kampanjen på «Innsikt». Først får dere oversikten. Deretter kan dere se nærmere på utviklingen fra visninger og klikk til lesing og trykk på «Søk».</p>
+    <p>Jeg har lagt forklaringene ved tallene. Et trykk på «Søk» betyr at personen går videre til søknaden. Det betyr ikke at søknaden er sendt. Det må dere se i rekrutteringssystemet.</p>
+    <p>Rapporten skal også gjøre det enklere å forstå og forklare resultatet. Dere kan se forskjeller mellom kanaler, hvordan kampanjen utvikler seg dag for dag, og hvilke annonser som har gitt respons.</p>
+    <p>Under «Kampanje» ligger forløpet, med eksempler på hva rådgiveren har endret underveis. Tanken er at kunden skal kunne se hva som er gjort, ikke bare få en samling tall.</p>
+    <p>Her åpner jeg en avsluttet kampanje. Oppbygningen er den samme, men nå gjelder resultatene hele perioden. Rapportlenken ligger i «Kampanjeoversikt», og kan åpnes uten innlogging.</p>
+    <p>Det er den rapporten dere kan dele med sluttkunden. Den viser oppsummerte resultater, og kan skrives ut eller lagres som PDF. Kontaktopplysninger til interessenter følger ikke med.</p>
+    <div class="note">Alle viste resultater, rådgivervurderinger og sammenligninger er eksempelinnhold. Ikke omtale dem som dokumentert effekt. Reelle sammenligningstall og grunnlaget for «bra/dårlig» er ikke ferdig avklart. Rapportdeling demonstreres i samme nettleser; varig deling mellom enheter trenger serverstøtte.</div>
+  </section>
+
+  <section id="interessenter">
+    <span class="time">21–22 minutter</span>
+    <h2>8. Fra interesse til oppfølging</h2>
+    <div class="cue"><span class="label">Vis</span>Interessenter → forklaringen før listen → vis demoopplysninger bare ved behov. Pek på «Håndtert» og muligheten for oppfølging på e-post, uten å sende noe.</div>
+    <span class="label">Si</span>
+    <p>Hvis «Meld interesse» er valgt, kan kandidaten legge igjen kontaktinformasjon uten å sende en full søknad. Disse personene ligger under «Interessenter».</p>
+    <p>Før listen vises, må brukeren bekrefte hvordan opplysningene skal brukes. Dere kan se hvem som ønsker kontakt, og markere når de er fulgt opp.</p>
+    <p>Her må vi være tydelige på hvem som har ansvaret: er det dere i byrået eller kunden som tar kontakten? En interessent er heller ikke det samme som en søker. Derfor holder jeg disse tallene fra hverandre i rapporten.</p>
+    <div class="note">Ikke presenter denne bekreftelsen som dokumentasjon på at alle personvernkrav er løst. Mottakere, tilgang, oppfølging og sletting må avklares. Bruk kun de fiktive demonstrasjonsopplysningene, og ikke send en liste under demoen.</div>
+  </section>
+
+
+  <section id="sporsmal">
+    <span class="time">22–25 minutter</span>
+    <h2>9. Det jeg trenger tilbakemelding på</h2>
+    <div class="cue"><span class="label">Vis</span>Gå tilbake til Hjem. La oversikten stå mens dere diskuterer.</div>
+    <span class="label">Si</span>
+    <p>Det jeg gjerne vil høre fra dere, er om dette er en tydelig flyt fra bestilling til oppfølging.</p>
+    <p>Er det tydelig hva kunden skal gjøre, og hva Frantz tar ansvar for?</p>
+    <p>Er det et viktig valg eller en oppgave som mangler i bestillingen eller på kampanjesidene?</p>
+    <p>Og gir rapporten nok hjelp til å forstå resultatet, eller er det noe vi må forklare bedre?</p>
+    <p>Til Frantz vil jeg gjerne få avklart hvem som gir siste klarsignal, og hvilke tall vi faktisk kan bruke i beregningene og sammenligningene.</p>
+  </section>
+
+  <aside class="notes" aria-label="Støtte til fremføringen">
+    <p><strong>Hvis tiden blir knapp:</strong> Vis ett eksempel på bestilling og én kampanje i hver status. Hold forklaringene til hva brukeren gjør, hva Frantz gjør og neste steg.</p>
+    <p><strong>Før demoen:</strong> Bruk fiktiv mottaker ved godkjenning. Test e-postvisning og rapport i samme nettleser. Skill mellom hva prototypen viser og hva som krever integrasjoner. Ikke utfør ekte bestillinger, utsendinger eller publisering.</p>
+  </aside>
+  <footer>
+    <p>Grunnlag: Sona sin «Designgjennomgang» i Jamie, 20. oktober 2026, lest gjennom hele transkripsjonen; gjeldende portalvisninger og prosjektets beskrivelse av bestilling, godkjenning og rapportdeling, kontrollert 2. november 2026. Manuset er nyformulert, ikke sitater fra transkripsjonen. Tidligere eksempler er tilpasset dagens samlede bestillingsoversikt. Kortversjonen følger Sona sin avgrensning til dashbord, ny kampanje og kampanjesider, med hele møtegruppen som publikum.</p>
+    <p><a href="https://frantz-design-system.vercel.app/portal/dashboard.html">Åpne Frantz-portalen</a></p>
+  </footer>
+</main>
+</body>
+</html>

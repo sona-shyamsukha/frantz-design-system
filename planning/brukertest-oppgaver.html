@@ -1,0 +1,178 @@
+<meta charset="utf-8">
+<title>Brukertest Kampanjeportal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow task column that sits beside the prototype window; one task visible at a time. */
+:root {
+  --bg: #F5F7F9;
+  --surface: #FFFFFF;
+  --ink: #102A38;
+  --muted: #4E6572;
+  --line: #D5DEE4;
+  --brand: #0C3F59;
+  --brand-ink: #FFFFFF;
+  --soft: #E7EFF4;
+  --focus: #F7A323;
+  --display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1820; --surface: #12232D; --ink: #E6EEF2; --muted: #A3B6C1;
+    --line: #2A4250; --brand: #7FC0E0; --brand-ink: #0B1820; --soft: #183140; --focus: #F7A323;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1820; --surface: #12232D; --ink: #E6EEF2; --muted: #A3B6C1;
+  --line: #2A4250; --brand: #7FC0E0; --brand-ink: #0B1820; --soft: #183140; --focus: #F7A323;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 34rem; margin: 0 auto; display: grid; gap: 1.25rem; }
+.eyebrow { font: 600 0.75rem/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin: 0; color: var(--ink); }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.375rem; line-height: 1.3; }
+p { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; display: grid; gap: 1rem; }
+.progress { display: flex; gap: 6px; }
+.progress span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.progress span.done { background: var(--brand); }
+.task { font-size: 1.25rem; line-height: 1.5; font-weight: 500; }
+.rules { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.ad { background: var(--soft); border-radius: 10px; padding: 1rem 1.1rem; font-size: 0.95rem; display: grid; gap: 0.5rem; }
+.ad strong { font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.btn {
+  font: 600 1rem/1 var(--body); border-radius: 999px; padding: 0.85rem 1.4rem; cursor: pointer;
+  border: 1.5px solid var(--brand); background: var(--brand); color: var(--brand-ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.note { color: var(--muted); font-size: 0.9rem; }
+.copied { color: var(--muted); font-size: 0.9rem; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: opacity .15s; } }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Brukertest · Kampanjeportalen</p>
+
+  <!-- Start -->
+  <section class="card" id="start" aria-labelledby="start-h">
+    <h1 id="start-h">Takk for at du hjelper oss</h1>
+    <ul class="rules">
+      <li>Vi tester portalen, ikke deg. Du kan ikke gjøre feil.</li>
+      <li>Tenk høyt. Si hva du ser, leter etter og lurer på.</li>
+      <li>Gjør én oppgave om gangen. Trykk «Neste oppgave» når du er ferdig.</li>
+      <li>Det er en prototype. Ingenting blir sendt eller bestilt på ordentlig.</li>
+    </ul>
+    <div class="ad">
+      <p><strong>Din rolle:</strong> Du jobber med HR i en bedrift. Dere bruker portalen til å lage rekrutteringskampanjer i sosiale medier. Du er logget inn.</p>
+    </div>
+    <div class="actions">
+      <a class="btn ghost" id="proto-link" href="https://frantz-design-system.vercel.app/portal/dashboard.html" target="_blank" rel="noopener">Åpne prototypen ↗</a>
+      <button class="btn" id="begin" type="button">Start første oppgave</button>
+    </div>
+    <div class="ad">
+      <p class="eyebrow">Innlogging til prototypen</p>
+      <p>Brukernavn: <strong>Frantz</strong><br>Passord: <strong>frantz-2026</strong></p>
+    </div>
+    <p class="note">Legg prototypen og denne siden ved siden av hverandre på skjermen.</p>
+  </section>
+
+  <!-- Task -->
+  <section class="card" id="taskcard" aria-live="polite" hidden>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="eyebrow" id="count"></p>
+    <h2 class="task" id="task" tabindex="-1"></h2>
+    <div id="extra"></div>
+    <div class="actions">
+      <button class="btn" id="next" type="button">Neste oppgave</button>
+      <button class="btn ghost" id="back" type="button">Tilbake</button>
+    </div>
+  </section>
+
+  <!-- End -->
+  <section class="card" id="end" hidden>
+    <h1>Ferdig, tusen takk!</h1>
+    <p>Nå har vi noen korte spørsmål til deg.</p>
+  </section>
+</div>
+
+<template id="ad-tpl">
+  <div class="ad">
+    <p class="eyebrow">Stillingstekst</p>
+    <div id="adtext">
+      <p><strong>Sykepleier, 100 % fast stilling – Hjemmetjenesten, Lillestrøm</strong></p>
+      <p>Vi søker en sykepleier som liker å jobbe selvstendig og trives med varierte dager. Du får ansvar for pasienter i eget hjem, i et team på 14. Vi tilbyr turnus med hver tredje helg, fri parkering og gode faglige muligheter.</p>
+      <p>Krav: norsk autorisasjon som sykepleier og førerkort klasse B.</p>
+      <p>Søknadsfrist: 15. januar. Kontakt: avdelingsleder Kari Nilsen.</p>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="copy" type="button">Kopier teksten</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
+  </div>
+</template>
+
+<script>
+const tasks = [
+  { text: "Dere skal ansette en sykepleier. Lag en ny kampanje for stillingen. Bruk stillingsteksten under.", ad: true },
+  { text: "Sjekk at alt i kampanjen stemmer. Du vil heller bruke kr 10 000 enn det som står. Endre det." },
+  { text: "Lederen din må godkjenne planen før du bestiller. Få planen godkjent, og bestill kampanjen." },
+  { text: "Gå til Kampanjer. Er det noe du må gjøre der nå?" },
+  { text: "Hvordan går det med kampanjen «Sykepleier Oslo»? Går det bra eller dårlig?" }
+];
+let i = 0;
+const $ = id => document.getElementById(id);
+
+function show(n) {
+  i = n;
+  $("start").hidden = true;
+  $("end").hidden = true;
+  $("taskcard").hidden = false;
+  $("count").textContent = `Oppgave ${i + 1} av ${tasks.length}`;
+  $("task").textContent = tasks[i].text;
+  $("progress").innerHTML = tasks.map((_, k) => `<span class="${k <= i ? "done" : ""}"></span>`).join("");
+  $("extra").innerHTML = "";
+  if (tasks[i].ad) {
+    $("extra").appendChild($("ad-tpl").content.cloneNode(true));
+    $("copy").addEventListener("click", copyAd);
+  }
+  $("next").textContent = i === tasks.length - 1 ? "Ferdig" : "Neste oppgave";
+  $("task").focus();
+}
+function finish() {
+  $("taskcard").hidden = true;
+  $("end").hidden = false;
+}
+function copyAd() {
+  const text = $("adtext").innerText.trim();
+  const done = () => { $("copied").textContent = "Kopiert"; };
+  try {
+    navigator.clipboard.writeText(text).then(done, selectAd);
+  } catch (e) { selectAd(); }
+}
+function selectAd() {
+  const r = document.createRange();
+  r.selectNodeContents($("adtext"));
+  const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  $("copied").textContent = "Teksten er merket. Trykk Cmd+C eller Ctrl+C.";
+}
+$("begin").addEventListener("click", () => show(0));
+$("next").addEventListener("click", () => (i < tasks.length - 1 ? show(i + 1) : finish()));
+$("back").addEventListener("click", () => {
+  if (i === 0) { $("taskcard").hidden = true; $("start").hidden = false; }
+  else show(i - 1);
+});
+</script>
