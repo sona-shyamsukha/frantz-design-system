@@ -51,9 +51,9 @@ Les én oppgave om gangen. Etter hver oppgave: «Hvor lett var det, fra 1 (veldi
 
 | # | Oppgave (les høyt) | Hva vi ser etter | Ferdig når |
 |---|---|---|---|
-| 1 | «Dere skal ansette en sykepleier. Lag en ny kampanje for stillingen. Bruk stillingsteksten.» | Finner de «Ny kampanje»? Limer de inn tekst, eller bruker de «Bruk utfyllingsmal»? Hvor stopper de? | Har fylt ut og kommet til «Se over kampanjen» |
-| 2 | «Sjekk at alt stemmer. Du vil heller bruke kr 10 000 enn det som står. Endre det.» | Forstår de oppsummeringen? Finner de «Endre»? Forstår de «Ikke oppgitt»? Forstår de forslaget fra Frantz? | Budsjettet er endret |
-| 3 | «Lederen din må godkjenne planen før du bestiller. Få planen godkjent, og bestill kampanjen.» | Finner de godkjenningslenken? Skjønner de forskjellen på å godkjenne og å bestille? Forstår de prisen? | Ser «Takk, kampanjen er bestilt» |
+| 1 | «Dere skal ansette en sykepleier. Lag en ny kampanje for stillingen. Bruk stillingsteksten.» | Finner de «Ny kampanje»? Limer de inn tekst, eller bruker de «Bruk utfyllingsmal»? Hvor stopper de? | Har fylt ut stillingen og gått videre |
+| 2 | «Du vil ha annonser på Meta og LinkedIn, og kampanjen skal gå til søknadsfristen. Du vil bruke kr 10 000. Sørg for at kampanjen er satt opp slik.» | Finner de kanalvalget? Skjønner de hvordan periode og søknadsfrist henger sammen? Forstår de budsjettforslaget fra Frantz, og klarer de å endre det? | Kanaler, periode og budsjett stemmer |
+| 3 | «Du vil lage annonsen selv, med et bilde og en kort tekst. Velg bilde fra mediebiblioteket, og bruk teksten under. Lag annonsen, og bestill kampanjen.» (Annonsetekst: «Bli sykepleier i hjemmetjenesten i Lillestrøm. Fast stilling, godt team og fri parkering. Søk innen 15. januar!») | Velger de «Lag annonsen selv»? Finner de mediebiblioteket og tekstfeltet? Forstår de forhåndsvisningen? Forstår de oppsummeringen («Se over kampanjen»), «Endre» og prisen? Blir de forvirret av godkjenningsvalget? (Godkjenning av leder testes ikke denne gangen.) | Ser «Takk, kampanjen er bestilt» |
 | 4 | «Gå til Kampanjer. Er det noe du må gjøre der nå?» | Ser de «venter på deg» / den røde oppgaven? Finner de «Annonsene mangler» på Barnehagelærer Drammen? | Har funnet oppgaven og sagt hva de må gjøre |
 | 5 | «Hvordan går det med kampanjen Sykepleier Oslo? Går det bra eller dårlig?» | Forstår de «Søk», kr per «Søk» og tid igjen? Kan de si om det er bra? | Har gitt et svar med tall |
 

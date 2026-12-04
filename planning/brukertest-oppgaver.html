@@ -96,6 +96,7 @@ p { margin: 0; }
     <p class="eyebrow" id="count"></p>
     <h2 class="task" id="task" tabindex="-1"></h2>
     <div id="extra"></div>
+    <p class="note">Når du føler deg ferdig med oppgaven, kom tilbake hit og gå til neste oppgave.</p>
     <div class="actions">
       <button class="btn" id="next" type="button">Neste oppgave</button>
       <button class="btn ghost" id="back" type="button">Tilbake</button>
@@ -111,13 +112,8 @@ p { margin: 0; }
 
 <template id="ad-tpl">
   <div class="ad">
-    <p class="eyebrow">Stillingstekst</p>
-    <div id="adtext">
-      <p><strong>Sykepleier, 100 % fast stilling – Hjemmetjenesten, Lillestrøm</strong></p>
-      <p>Vi søker en sykepleier som liker å jobbe selvstendig og trives med varierte dager. Du får ansvar for pasienter i eget hjem, i et team på 14. Vi tilbyr turnus med hver tredje helg, fri parkering og gode faglige muligheter.</p>
-      <p>Krav: norsk autorisasjon som sykepleier og førerkort klasse B.</p>
-      <p>Søknadsfrist: 15. januar. Kontakt: avdelingsleder Kari Nilsen.</p>
-    </div>
+    <p class="eyebrow" id="adlabel"></p>
+    <div id="adtext"></div>
     <div class="actions">
       <button class="btn ghost" id="copy" type="button">Kopier teksten</button>
       <span class="copied" id="copied" role="status"></span>
@@ -126,10 +122,16 @@ p { margin: 0; }
 </template>
 
 <script>
+const jobAd = `
+  <p><strong>Sykepleier, 100 % fast stilling – Hjemmetjenesten, Lillestrøm</strong></p>
+  <p>Vi søker en sykepleier som liker å jobbe selvstendig og trives med varierte dager. Du får ansvar for pasienter i eget hjem, i et team på 14. Vi tilbyr turnus med hver tredje helg, fri parkering og gode faglige muligheter.</p>
+  <p>Krav: norsk autorisasjon som sykepleier og førerkort klasse B.</p>
+  <p>Søknadsfrist: 15. januar. Kontakt: avdelingsleder Kari Nilsen.</p>`;
+const adCopy = `<p>Bli sykepleier i hjemmetjenesten i Lillestrøm. Fast stilling, godt team og fri parkering. Søk innen 15. januar!</p>`;
 const tasks = [
-  { text: "Dere skal ansette en sykepleier. Lag en ny kampanje for stillingen. Bruk stillingsteksten under.", ad: true },
-  { text: "Sjekk at alt i kampanjen stemmer. Du vil heller bruke kr 10 000 enn det som står. Endre det." },
-  { text: "Lederen din må godkjenne planen før du bestiller. Få planen godkjent, og bestill kampanjen." },
+  { text: "Dere skal ansette en sykepleier. Lag en ny kampanje for stillingen. Bruk stillingsteksten under.", copy: { label: "Stillingstekst", html: jobAd } },
+  { text: "Du vil ha annonser på Meta og LinkedIn, og kampanjen skal gå til søknadsfristen. Du vil bruke kr 10 000. Sørg for at kampanjen er satt opp slik." },
+  { text: "Du vil lage annonsen selv, med et bilde og en kort tekst. Velg bilde fra mediebiblioteket, og bruk teksten under. Lag annonsen, og bestill kampanjen.", copy: { label: "Annonsetekst", html: adCopy } },
   { text: "Gå til Kampanjer. Er det noe du må gjøre der nå?" },
   { text: "Hvordan går det med kampanjen «Sykepleier Oslo»? Går det bra eller dårlig?" }
 ];
@@ -145,8 +147,10 @@ function show(n) {
   $("task").textContent = tasks[i].text;
   $("progress").innerHTML = tasks.map((_, k) => `<span class="${k <= i ? "done" : ""}"></span>`).join("");
   $("extra").innerHTML = "";
-  if (tasks[i].ad) {
+  if (tasks[i].copy) {
     $("extra").appendChild($("ad-tpl").content.cloneNode(true));
+    $("adlabel").textContent = tasks[i].copy.label;
+    $("adtext").innerHTML = tasks[i].copy.html;
     $("copy").addEventListener("click", copyAd);
   }
   $("next").textContent = i === tasks.length - 1 ? "Ferdig" : "Neste oppgave";
